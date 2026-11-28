@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>設計師作品集</title>
+<meta name="description" content="品牌識別與數位產品設計師的作品集。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<!--
+  【怎麼改成你自己的】
+  1. 搜尋「你的名字」「hello@example.com」換成你的資料。
+  2. 五個作品（<details class="proj">）是範例，直接改文字；
+     想放真正的圖片，把 <div class="cover" data-cover="N"></div> 換成 <img src="..." alt="...">。
+  3. 這是單一 HTML 檔，不需要打包工具，丟到 GitHub Pages / Netlify / Vercel / Cloudflare Pages 就能上線。
+-->
+<style>
+:root{
+  /* 版面：左側作品索引、右側固定預覽；其餘區塊單欄、大字、多留白。 */
+  --paper:#F3F3EF;
+  --panel:#E7E8E1;
+  --ink:#121413;
+  --mute:#5B5F5C;
+  --line:#D3D5CE;
+  --accent:#2B3BFF;
+
+  --font-display:"Bricolage Grotesque","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+  --font-body:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
+  --font-mono:"DM Mono",ui-monospace,Menlo,Consolas,monospace;
+
+  --t-label:.8125rem;
+  --t-body:1rem;
+  --t-lead:clamp(1.0625rem,1.5vw,1.25rem);
+  --t-row:clamp(1.25rem,2.4vw,1.875rem);
+  --t-h2:clamp(1.75rem,3.4vw,2.75rem);
+  --t-h1:clamp(2.5rem,7.4vw,6.5rem);
+  --gutter:clamp(16px,4vw,48px);
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --paper:#0D0E10;--panel:#17191C;--ink:#ECECE6;--mute:#9A9F9B;--line:#292C2F;--accent:#8591FF;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#0D0E10;--panel:#17191C;--ink:#ECECE6;--mute:#9A9F9B;--line:#292C2F;--accent:#8591FF;
+  color-scheme:dark;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font:400 var(--t-body)/1.85 var(--font-body);
+  -webkit-font-smoothing:antialiased;
+}
+a{color:inherit}
+img,svg{max-width:100%}
+:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:2px}
+.wrap{max-width:1240px;margin-inline:auto;padding-inline:var(--gutter)}
+.mono{font-family:var(--font-mono);font-size:var(--t-label);letter-spacing:.02em;color:var(--mute);line-height:1.6}
+h1,h2,h3{margin:0;text-wrap:balance}
+section{padding-block:clamp(56px,9vw,120px)}
+
+/* 進場：只位移，不動透明度，所以畫面一載入就是完整的 */
+@keyframes rise{from{transform:translateY(16px)}}
+.rise{animation:rise .9s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--d,0) * 90ms)}
+
+/* 頂部 */
+.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 32px;padding-block:20px;border-bottom:1px solid var(--line)}
+.brand{font:700 1.125rem/1 var(--font-display);text-decoration:none;letter-spacing:-.01em}
+.top nav{display:flex;gap:24px;font-family:var(--font-mono);font-size:var(--t-label)}
+.top nav a{text-decoration:none;color:var(--mute);padding-block:6px}
+.top nav a:hover{color:var(--accent)}
+.status{display:inline-flex;align-items:center;gap:10px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 0 var(--accent);animation:ping 2.4s ease-out infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--accent) 55%,transparent)}70%,100%{box-shadow:0 0 0 10px transparent}}
+
+/* Hero */
+.hero{padding-block:clamp(48px,8vw,104px) clamp(40px,6vw,72px)}
+.hero h1{font:800 var(--t-h1)/1.12 var(--font-display);letter-spacing:-.035em;margin-block:20px 32px}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.lead{font-size:var(--t-lead);max-width:34em;margin:0;color:var(--ink)}
+.facts{display:flex;flex-wrap:wrap;gap:8px 36px;margin:40px 0 0;padding:0;list-style:none}
+
+/* 作品索引 */
+.sec-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 24px;margin-bottom:32px}
+.sec-head h2{font:700 var(--t-h2)/1.2 var(--font-display);letter-spacing:-.02em}
+.work{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(24px,5vw,72px);align-items:start}
+.index{list-style:none;margin:0;padding:0}
+.proj{border-top:1px solid var(--line)}
+.index li:last-child .proj{border-bottom:1px solid var(--line)}
+.proj summary{
+  display:grid;grid-template-columns:3.2ch minmax(0,1fr) auto auto;gap:6px 24px;align-items:baseline;
+  padding-block:22px;cursor:pointer;list-style:none;
+}
+.proj summary::-webkit-details-marker{display:none}
+.proj .t{font:700 var(--t-row)/1.3 var(--font-display);letter-spacing:-.015em;transition:transform .3s cubic-bezier(.2,.7,.2,1),color .2s}
+.proj summary:hover .t{transform:translateX(6px);color:var(--accent)}
+.proj[open] .t{color:var(--accent)}
+.detail{display:grid;gap:20px;padding:0 0 32px calc(3.2ch + 24px);max-width:62ch}
+.detail p{margin:0}
+.detail dl{display:grid;grid-template-columns:max-content 1fr;gap:6px 20px;margin:0}
+.detail dt{font-family:var(--font-mono);font-size:var(--t-label);color:var(--mute)}
+.detail dd{margin:0}
+.detail .cover{display:none}
+
+.stage-wrap{position:sticky;top:24px}
+.stage{position:relative;aspect-ratio:4/5;background:var(--panel);border-radius:6px;overflow:hidden}
+.stage .cover{position:absolute;inset:0;opacity:0;transition:opacity .4s ease}
+.stage .cover.on{opacity:1}
+.cover svg{display:block;width:100%;height:100%}
+.caption{display:flex;justify-content:space-between;gap:16px;margin-top:12px}
+
+/* 能力 */
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:40px 32px}
+.skills h3{font:700 1.375rem/1.3 var(--font-display);margin-bottom:12px;padding-top:16px;border-top:2px solid var(--ink)}
+.skills ul{margin:0;padding:0;list-style:none;color:var(--mute)}
+.skills li{padding-block:2px}
+
+/* 關於 */
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,96px)}
+.about h2{font:700 var(--t-h2)/1.2 var(--font-display);letter-spacing:-.02em;margin-bottom:24px}
+.about p{margin:0 0 1.2em;max-width:34em}
+.timeline{margin:0;display:grid;gap:0}
+.timeline div{display:grid;grid-template-columns:9ch 1fr;gap:16px;padding-block:16px;border-top:1px solid var(--line)}
+.timeline div:last-child{border-bottom:1px solid var(--line)}
+.timeline dt{font-family:var(--font-mono);font-size:var(--t-label);color:var(--mute);padding-top:3px}
+.timeline dd{margin:0}
+.timeline b{font-weight:700}
+
+/* 聯絡 */
+.contact{border-top:1px solid var(--line)}
+.mail{
+  display:inline-block;margin-block:16px 28px;
+  font:800 clamp(1.625rem,6.2vw,4.75rem)/1.1 var(--font-display);letter-spacing:-.03em;text-decoration:none;
+  overflow-wrap:anywhere;background:linear-gradient(var(--accent),var(--accent)) 0 100%/0 .08em no-repeat;transition:background-size .4s,color .2s;
+}
+.mail:hover{color:var(--accent);background-size:100% .08em}
+.links{display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px;font-family:var(--font-mono);font-size:var(--t-label)}
+.links a{color:var(--mute)}
+.links a:hover{color:var(--accent)}
+button.copy{
+  font:500 var(--t-label)/1 var(--font-mono);color:var(--paper);background:var(--ink);
+  border:0;border-radius:999px;padding:12px 18px;cursor:pointer;transition:background .2s;
+}
+button.copy:hover{background:var(--accent)}
+footer{padding-block:28px 40px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px}
+
+@media (max-width:859px){
+  .work{grid-template-columns:minmax(0,1fr)}
+  .stage-wrap{display:none}
+  .detail{padding-left:0}
+  .detail .cover{display:block;aspect-ratio:4/3;border-radius:6px;overflow:hidden;background:var(--panel)}
+  .proj summary{grid-template-columns:3.2ch minmax(0,1fr);}
+  .proj summary .cat,.proj summary .yr{grid-column:2}
+  .about{grid-template-columns:minmax(0,1fr)}
+  .status{order:3;width:100%}
+}
+@media (prefers-reduced-motion:reduce){
+  .rise,.dot{animation:none}
+  .proj .t,.stage .cover,.mail{transition:none}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<header class="wrap top">
+  <a class="brand" href="#top">你的名字</a>
+  <nav aria-label="主選單">
+    <a href="#work">作品</a>
+    <a href="#about">關於</a>
+    <a href="#contact">聯絡</a>
+  </nav>
+  <span class="mono status"><span class="dot" aria-hidden="true"></span>接案中，2027 年 1 月起可排案</span>
+</header>
+
+<main id="top">
+  <section class="wrap hero">
+    <p class="mono rise" style="--d:0">Product &amp; Brand Designer / 台北</p>
+    <h1 class="rise" style="--d:1">把複雜的事，<br>設計成讓人<em>想點開</em>的樣子。</h1>
+    <p class="lead rise" style="--d:2">我是你的名字，專注在品牌識別與數位產品介面。從訪談、視覺到前端實作，我可以一路帶到上線，中間不需要再轉手。</p>
+    <ul class="facts mono rise" style="--d:3">
+      <li>6 年品牌與產品設計經驗</li>
+      <li>Figma · Illustrator · HTML/CSS</li>
+      <li>中文 / English</li>
+    </ul>
+  </section>
+
+  <section class="wrap" id="work" style="padding-top:clamp(24px,4vw,48px)">
+    <div class="sec-head">
+      <h2>精選作品</h2>
+      <span class="mono">5 件 · 2024–2026（範例內容，請替換）</span>
+    </div>
+
+    <div class="work">
+      <ol class="index">
+        <li>
+          <details class="proj" name="work" open data-title="Kōbō 咖啡品牌識別" data-tag="品牌識別">
+            <summary>
+              <span class="mono">01</span>
+              <span class="t">Kōbō 咖啡品牌識別</span>
+              <span class="mono cat">品牌識別</span>
+              <span class="mono yr">2026</span>
+            </summary>
+            <div class="detail">
+              <div class="cover" data-cover="0"></div>
+              <p>為台北新開幕的自家烘焙咖啡店建立識別系統：標誌、包裝、菜單與店內導引。以「一顆豆子的剖面」作為核心圖形，讓同一個形狀能在杯套、貼紙與招牌上延伸。</p>
+              <dl>
+                <dt>角色</dt><dd>品牌設計主導</dd>
+                <dt>時程</dt><dd>8 週</dd>
+                <dt>成果</dt><dd>開幕首月社群自然聲量成長 3 倍，包裝改版後回購率提升 18%</dd>
+              </dl>
+            </div>
+          </details>
+        </li>
+        <li>
+          <details class="proj" name="work" data-title="行動理財 App 介面重設計" data-tag="產品設計">
+            <summary>
+              <span class="mono">02</span>
+              <span class="t">行動理財 App 介面重設計</span>
+              <span class="mono cat">產品設計</span>
+              <span class="mono yr">2026</span>
+            </summary>
+            <div class="detail">
+              <div class="cover" data-cover="1"></div>
+              <p>把首頁從「功能清單」改成「這個月發生了什麼」。重新整理資訊層級，記帳流程從 5 步縮到 2 步，並在 iOS 與 Android 上維持一致的互動。</p>
+              <dl>
+                <dt>角色</dt><dd>UX / UI 設計、原型</dd>
+                <dt>時程</dt><dd>12 週</dd>
+                <dt>成果</dt><dd>記帳完成率由 61% 提升到 84%</dd>
+              </dl>
+            </div>
+          </details>
+        </li>
+        <li>
+          <details class="proj" name="work" data-title="城市書展視覺與展場" data-tag="視覺與展場">
+            <summary>
+              <span class="mono">03</span>
+              <span class="t">城市書展視覺與展場</span>
+              <span class="mono cat">視覺與展場</span>
+              <span class="mono yr">2025</span>
+            </summary>
+            <div class="detail">
+              <div class="cover" data-cover="2"></div>
+              <p>以「書脊」為主視覺，設計主海報、導覽地圖與展位標示。同一套規則同時用在 A1 海報與 3 公尺高的入口裝置。</p>
+              <dl>
+                <dt>角色</dt><dd>視覺設計、展場標示</dd>
+                <dt>時程</dt><dd>6 週</dd>
+                <dt>成果</dt><dd>四天展期入場 4.2 萬人次</dd>
+              </dl>
+            </div>
+          </details>
+        </li>
+        <li>
+          <details class="proj" name="work" data-title="Grid 設計系統" data-tag="設計系統">
+            <summary>
+              <span class="mono">04</span>
+              <span class="t">Grid 設計系統</span>
+              <span class="mono cat">設計系統</span>
+              <span class="mono yr">2025</span>
+            </summary>
+            <div class="detail">
+              <div class="cover" data-cover="3"></div>
+              <p>為 SaaS 團隊整理散落在 6 個產品裡的元件，建立 Figma 元件庫與對應的 CSS 變數，設計與前端用同一份 token。</p>
+              <dl>
+                <dt>角色</dt><dd>系統設計、前端 token 實作</dd>
+                <dt>時程</dt><dd>10 週</dd>
+                <dt>成果</dt><dd>新頁面從設計到上線的時間縮短一半</dd>
+              </dl>
+            </div>
+          </details>
+        </li>
+        <li>
+          <details class="proj" name="work" data-title="Dust Mono 實驗字體" data-tag="字體設計">
+            <summary>
+              <span class="mono">05</span>
+              <span class="t">Dust Mono 實驗字體</span>
+              <span class="mono cat">字體設計</span>
+              <span class="mono yr">2024</span>
+            </summary>
+            <div class="detail">
+              <div class="cover" data-cover="4"></div>
+              <p>個人實驗專案：一套帶有手作顆粒感的等寬拉丁字體，共 3 個字重。字型檔與試排頁面公開在個人網站。</p>
+              <dl>
+                <dt>角色</dt><dd>獨立完成</dd>
+                <dt>時程</dt><dd>利用業餘時間，約 5 個月</dd>
+                <dt>成果</dt><dd>入選當年度獨立字體選集</dd>
+              </dl>
+            </div>
+          </details>
+        </li>
+      </ol>
+
+      <aside class="stage-wrap" aria-hidden="true">
+        <div class="stage">
+          <div class="cover on" data-cover="0"></div>
+          <div class="cover" data-cover="1"></div>
+          <div class="cover" data-cover="2"></div>
+          <div class="cover" data-cover="3"></div>
+          <div class="cover" data-cover="4"></div>
+        </div>
+        <div class="caption mono"><span id="cap-title">Kōbō 咖啡品牌識別</span><span id="cap-count">01 / 05</span></div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <div class="skills">
+      <div>
+        <h3>品牌識別</h3>
+        <ul><li>標誌與視覺語言</li><li>包裝與印刷品</li><li>品牌規範手冊</li></ul>
+      </div>
+      <div>
+        <h3>介面與互動</h3>
+        <ul><li>使用者訪談與流程</li><li>高擬真原型</li><li>網站與 App 介面</li></ul>
+      </div>
+      <div>
+        <h3>設計系統與前端</h3>
+        <ul><li>元件庫與 design token</li><li>HTML / CSS / JavaScript 實作</li><li>設計交付與驗收</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap" id="about">
+    <div class="about">
+      <div>
+        <h2>關於我</h2>
+        <p>我做設計，也寫程式。這讓我在畫稿的時候，就知道這個東西做出來會是什麼樣子，也能直接和工程師用同一種語言討論取捨。</p>
+        <p>過去六年，我待過品牌顧問公司與產品團隊，現在以自由設計師的身份，和新創、獨立品牌與文化單位合作。比起大量產出，我更在意每個專案有沒有真的解決對方的問題。</p>
+        <p>工作之外，我喝很多咖啡，收集舊書的書衣，週末偶爾做字體。</p>
+      </div>
+      <dl class="timeline">
+        <div><dt>2023 –</dt><dd><b>自由設計師</b><br><span class="mono">品牌與數位產品</span></dd></div>
+        <div><dt>2020 – 2023</dt><dd><b>產品設計師</b><br><span class="mono">某某科技公司</span></dd></div>
+        <div><dt>2018 – 2020</dt><dd><b>視覺設計師</b><br><span class="mono">某某品牌顧問公司</span></dd></div>
+        <div><dt>2014 – 2018</dt><dd><b>視覺傳達設計系</b><br><span class="mono">某某大學</span></dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <p class="mono">有專案想聊聊？通常一到兩個工作天內回覆。</p>
+      <a class="mail" id="mail" href="mailto:hello@example.com">hello@example.com</a>
+      <div class="links">
+        <button class="copy" id="copy" type="button">複製 Email</button>
+        <a href="https://www.behance.net/" rel="noopener">Behance</a>
+        <a href="https://github.com/" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/" rel="noopener">LinkedIn</a>
+        <a href="https://www.instagram.com/" rel="noopener">Instagram</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap mono">
+  <span>© 2026 你的名字</span>
+  <span>以 HTML / CSS 手工製作</span>
+</footer>
+
+<script>
+(function(){
+  /* 作品封面：目前是程式畫的示意圖，之後換成你的真實圖片即可。 */
+  var F='font-family="DM Mono, monospace"';
+  var covers=[
+    function(){return '<svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" role="img" aria-label="咖啡品牌示意圖"><rect width="400" height="500" fill="#1F3A2E"/><circle cx="200" cy="235" r="128" fill="#EFE6D2"/><path d="M200 104C148 190 252 280 200 366" stroke="#1F3A2E" stroke-width="18" fill="none" stroke-linecap="round"/><circle cx="64" cy="64" r="6" fill="#EFE6D2"/><circle cx="336" cy="436" r="6" fill="#EFE6D2"/><text x="32" y="462" '+F+' font-size="13" fill="#EFE6D2">KŌBŌ COFFEE / IDENTITY</text></svg>';},
+    function(){
+      var bars=[70,120,95,160,130],s='';
+      for(var i=0;i<bars.length;i++){s+='<rect x="'+(146+i*26)+'" y="'+(330-bars[i])+'" width="16" height="'+bars[i]+'" rx="4" fill="'+(i===3?'#2B3BFF':'#C9CCE8')+'"/>';}
+      return '<svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" role="img" aria-label="理財 App 示意圖"><rect width="400" height="500" fill="#2B3BFF"/><rect x="112" y="64" width="176" height="372" rx="30" fill="#F3F3EF"/><rect x="136" y="96" width="70" height="10" rx="5" fill="#121413"/><rect x="136" y="118" width="128" height="30" rx="6" fill="#121413"/>'+s+'<rect x="246" y="360" width="116" height="74" rx="14" fill="#121413"/><rect x="262" y="376" width="48" height="8" rx="4" fill="#8591FF"/><rect x="262" y="396" width="82" height="8" rx="4" fill="#F3F3EF"/><rect x="262" y="412" width="60" height="8" rx="4" fill="#5B5F5C"/></svg>';
+    },
+    function(){
+      var b=[[48,46,250,'#121413'],[98,34,320,'#F3F3EF'],[136,58,200,'#121413'],[198,40,290,'#FFD9CF'],[242,52,230,'#F3F3EF'],[298,36,340,'#121413']],s='';
+      for(var i=0;i<b.length;i++){s+='<rect x="'+b[i][0]+'" y="'+(440-b[i][2])+'" width="'+b[i][1]+'" height="'+b[i][2]+'" fill="'+b[i][3]+'"/>';}
+      return '<svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" role="img" aria-label="書展示意圖"><rect width="400" height="500" fill="#FF5A36"/><circle cx="318" cy="110" r="42" fill="#F3F3EF"/>'+s+'<rect x="32" y="440" width="336" height="4" fill="#121413"/><text x="32" y="474" '+F+' font-size="13" fill="#121413">CITY BOOK FAIR / 2025</text></svg>';
+    },
+    function(){
+      var fills=['#1B1E22','#2B3BFF','#F3F3EF','#1B1E22','#3A3F45'],s='';
+      for(var r=0;r<6;r++){for(var c=0;c<5;c++){
+        var f=fills[(r*3+c*5+r*c)%5],rx=((r+c)%3===0)?28:6;
+        s+='<rect x="'+(34+c*66)+'" y="'+(46+r*66)+'" width="56" height="56" rx="'+rx+'" fill="'+f+'"/>';
+      }}
+      return '<svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" role="img" aria-label="設計系統示意圖"><rect width="400" height="500" fill="#101214"/>'+s+'<text x="34" y="470" '+F+' font-size="13" fill="#9A9F9B">GRID / TOKENS + COMPONENTS</text></svg>';
+    },
+    function(){return '<svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" role="img" aria-label="字體示意圖"><rect width="400" height="500" fill="#E4E1D8"/><g stroke="#FF5A36" stroke-width="1.5"><line x1="0" y1="140" x2="400" y2="140"/><line x1="0" y1="215" x2="400" y2="215"/><line x1="0" y1="330" x2="400" y2="330"/></g><text x="28" y="330" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="270" letter-spacing="-10" fill="#121413">Aa</text><text x="28" y="134" '+F+' font-size="11" fill="#FF5A36">CAP</text><text x="28" y="209" '+F+' font-size="11" fill="#FF5A36">X-HEIGHT</text><text x="28" y="350" '+F+' font-size="11" fill="#FF5A36">BASELINE</text><text x="28" y="470" '+F+' font-size="13" fill="#121413">DUST MONO / 3 WEIGHTS</text></svg>';}
+  ];
+  var els=document.querySelectorAll('[data-cover]');
+  for(var i=0;i<els.length;i++){els[i].innerHTML=covers[+els[i].getAttribute('data-cover')]();}
+
+  /* 桌機版右側預覽：滑過或展開某個作品時切換 */
+  var projs=[].slice.call(document.querySelectorAll('.proj'));
+  var stage=[].slice.call(document.querySelectorAll('.stage .cover'));
+  var capTitle=document.getElementById('cap-title'),capCount=document.getElementById('cap-count');
+  function setActive(i){
+    for(var k=0;k<stage.length;k++){stage[k].classList.toggle('on',k===i);}
+    capTitle.textContent=projs[i].getAttribute('data-title');
+    capCount.textContent='0'+(i+1)+' / 0'+projs.length;
+  }
+  projs.forEach(function(p,i){
+    var s=p.querySelector('summary');
+    s.addEventListener('pointerenter',function(){setActive(i);});
+    s.addEventListener('focus',function(){setActive(i);});
+    p.addEventListener('toggle',function(){if(p.open){setActive(i);}});
+  });
+
+  /* 複製 Email（點擊時才呼叫剪貼簿，失敗時給提示） */
+  var btn=document.getElementById('copy'),addr=document.getElementById('mail').textContent;
+  btn.addEventListener('click',function(){
+    function done(t){btn.textContent=t;setTimeout(function(){btn.textContent='複製 Email';},2000);}
+    try{
+      navigator.clipboard.writeText(addr).then(function(){done('已複製');},function(){done('請手動複製上方地址');});
+    }catch(e){done('請手動複製上方地址');}
+  });
+})();
+</script>
+</body>
+</html>
