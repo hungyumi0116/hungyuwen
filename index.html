@@ -3,27 +3,37 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>設計師作品集</title>
-<meta name="description" content="品牌識別與數位產品設計師的作品集。">
+<title>YUWEN-HUNG｜UI 設計師作品集與履歷</title>
+<meta name="description" content="YUWEN-HUNG，UI 設計師。作品涵蓋賽事直播 App 介面、Banner、社群圖文、平面設計與網站，並附完整履歷。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
 <!--
   【怎麼改成你自己的】
-  1. 搜尋「你的名字」「hello@example.com」換成你的資料。
-  2. 五個作品（<details class="proj">）是範例，直接改文字；
-     想放真正的圖片，把 <div class="cover" data-cover="N"></div> 換成 <img src="..." alt="...">。
-  3. 這是單一 HTML 檔，不需要打包工具，丟到 GitHub Pages / Netlify / Vercel / Cloudflare Pages 就能上線。
+  1. 姓名、Email 與履歷文字都在首頁與 #v-resume 區塊，直接改文字即可。
+  2. 作品資料全部集中在檔案最下方 script 區塊開頭的 WORKS：
+       mobile  手機網頁作品 / desktop  電腦網頁作品 / video  短影音作品
+       title / tag / year / role / time / spec / result / desc  ：作品文字
+       img   ：預覽圖路徑，例如 "images/kobo.jpg"（留空就用程式畫的示意圖或即時縮圖）
+       src   ：mobile / desktop 的網頁網址，會用 iframe 顯示在手機框 / 瀏覽器視窗裡
+               video：影片檔路徑，例如 "videos/kobo.mp4"（建議 9:16 直式 mp4）
+               留空就顯示檔案裡的範例畫面（<template> 與 canvas 動畫）。
+               注意：iframe 只能顯示允許被嵌入的網站，放在自己的 GitHub Pages 的頁面一定可以。
+  3. 單一 HTML 檔，不需要打包工具，丟到 GitHub Pages / Netlify / Vercel / Cloudflare Pages 就能上線。
+  4. 頁面切換用網址的 # 部分：#works / #works-desktop / #works-video 是作品三個分頁，
+     #phone-1、#desktop-1、#video-1 …… 是各作品的預覽。
 -->
 <style>
 :root{
-  /* 版面：左側作品索引、右側固定預覽；其餘區塊單欄、大字、多留白。 */
-  --paper:#F3F3EF;
+  /* 版面：首頁單欄大字；作品頁是預覽圖格狀；點進去是手機外框加上說明。 */
+  --paper:#FFFFFF;
   --panel:#E7E8E1;
   --ink:#121413;
   --mute:#5B5F5C;
   --line:#D3D5CE;
   --accent:#2B3BFF;
+  --blob-a:color-mix(in srgb,#2B3BFF 16%,transparent);
+  --blob-b:color-mix(in srgb,#FF5A36 12%,transparent);
 
   --font-display:"Bricolage Grotesque","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
   --font-body:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
@@ -32,24 +42,27 @@
   --t-label:.8125rem;
   --t-body:1rem;
   --t-lead:clamp(1.0625rem,1.5vw,1.25rem);
-  --t-row:clamp(1.25rem,2.4vw,1.875rem);
+  --t-card:clamp(1.0625rem,1.6vw,1.3125rem);
   --t-h2:clamp(1.75rem,3.4vw,2.75rem);
-  --t-h1:clamp(2.5rem,7.4vw,6.5rem);
+  --t-h1:clamp(2.25rem,6vw,5.25rem);
   --gutter:clamp(16px,4vw,48px);
   color-scheme:light;
 }
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]){
     --paper:#0D0E10;--panel:#17191C;--ink:#ECECE6;--mute:#9A9F9B;--line:#292C2F;--accent:#8591FF;
+    --blob-a:color-mix(in srgb,#5563FF 22%,transparent);--blob-b:color-mix(in srgb,#FF5A36 13%,transparent);
     color-scheme:dark;
   }
 }
 :root[data-theme="dark"]{
   --paper:#0D0E10;--panel:#17191C;--ink:#ECECE6;--mute:#9A9F9B;--line:#292C2F;--accent:#8591FF;
+  --blob-a:color-mix(in srgb,#5563FF 22%,transparent);--blob-b:color-mix(in srgb,#FF5A36 13%,transparent);
   color-scheme:dark;
 }
 
 *,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{
   margin:0;background:var(--paper);color:var(--ink);
@@ -62,76 +75,59 @@ img,svg{max-width:100%}
 .wrap{max-width:1240px;margin-inline:auto;padding-inline:var(--gutter)}
 .mono{font-family:var(--font-mono);font-size:var(--t-label);letter-spacing:.02em;color:var(--mute);line-height:1.6}
 h1,h2,h3{margin:0;text-wrap:balance}
-section{padding-block:clamp(56px,9vw,120px)}
+h1:focus,h2:focus{outline:none}
+section{padding-block:clamp(48px,8vw,104px)}
 
 /* 進場：只位移，不動透明度，所以畫面一載入就是完整的 */
 @keyframes rise{from{transform:translateY(16px)}}
 .rise{animation:rise .9s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--d,0) * 90ms)}
 
+/* 背景：幾團很淡的色塊在後方緩慢漂移 */
+.bg{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.bg i{position:absolute;border-radius:50%;will-change:transform}
+.bg i:nth-child(1){width:62vmax;height:62vmax;left:-14vmax;top:-18vmax;background:radial-gradient(closest-side,var(--blob-a),transparent);animation:drift-a 38s ease-in-out infinite alternate}
+.bg i:nth-child(2){width:54vmax;height:54vmax;right:-16vmax;top:22vh;background:radial-gradient(closest-side,var(--blob-b),transparent);animation:drift-b 46s ease-in-out infinite alternate}
+.bg i:nth-child(3){width:48vmax;height:48vmax;left:18vw;bottom:-24vmax;background:radial-gradient(closest-side,var(--blob-a),transparent);animation:drift-c 52s ease-in-out infinite alternate}
+@keyframes drift-a{to{transform:translate(18vmax,12vmax) scale(1.12)}}
+@keyframes drift-b{to{transform:translate(-20vmax,-10vmax) scale(.9)}}
+@keyframes drift-c{to{transform:translate(14vmax,-14vmax) scale(1.15)}}
+
 /* 頂部 */
 .top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 32px;padding-block:20px;border-bottom:1px solid var(--line)}
 .brand{font:700 1.125rem/1 var(--font-display);text-decoration:none;letter-spacing:-.01em}
 .top nav{display:flex;gap:24px;font-family:var(--font-mono);font-size:var(--t-label)}
-.top nav a{text-decoration:none;color:var(--mute);padding-block:6px}
+.top nav a{text-decoration:none;color:var(--mute);padding-block:6px;border-bottom:1px solid transparent}
 .top nav a:hover{color:var(--accent)}
+.top nav a[aria-current="page"]{color:var(--ink);border-bottom-color:var(--accent)}
 .status{display:inline-flex;align-items:center;gap:10px}
 .dot{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 0 var(--accent);animation:ping 2.4s ease-out infinite}
 @keyframes ping{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--accent) 55%,transparent)}70%,100%{box-shadow:0 0 0 10px transparent}}
 
-/* Hero */
+/* 首頁 */
 .hero{padding-block:clamp(48px,8vw,104px) clamp(40px,6vw,72px)}
 .hero h1{font:800 var(--t-h1)/1.12 var(--font-display);letter-spacing:-.035em;margin-block:20px 32px}
 .hero h1 em{font-style:normal;color:var(--accent)}
 .lead{font-size:var(--t-lead);max-width:34em;margin:0;color:var(--ink)}
 .facts{display:flex;flex-wrap:wrap;gap:8px 36px;margin:40px 0 0;padding:0;list-style:none}
-
-/* 作品索引 */
-.sec-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 24px;margin-bottom:32px}
-.sec-head h2{font:700 var(--t-h2)/1.2 var(--font-display);letter-spacing:-.02em}
-.work{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(24px,5vw,72px);align-items:start}
-.index{list-style:none;margin:0;padding:0}
-.proj{border-top:1px solid var(--line)}
-.index li:last-child .proj{border-bottom:1px solid var(--line)}
-.proj summary{
-  display:grid;grid-template-columns:3.2ch minmax(0,1fr) auto auto;gap:6px 24px;align-items:baseline;
-  padding-block:22px;cursor:pointer;list-style:none;
+.cta{
+  display:inline-flex;align-items:center;gap:12px;margin-top:36px;padding:16px 26px;border-radius:999px;
+  background:var(--ink);color:var(--paper);text-decoration:none;font:700 1rem/1 var(--font-display);
+  transition:background .2s,gap .25s;
 }
-.proj summary::-webkit-details-marker{display:none}
-.proj .t{font:700 var(--t-row)/1.3 var(--font-display);letter-spacing:-.015em;transition:transform .3s cubic-bezier(.2,.7,.2,1),color .2s}
-.proj summary:hover .t{transform:translateX(6px);color:var(--accent)}
-.proj[open] .t{color:var(--accent)}
-.detail{display:grid;gap:20px;padding:0 0 32px calc(3.2ch + 24px);max-width:62ch}
-.detail p{margin:0}
-.detail dl{display:grid;grid-template-columns:max-content 1fr;gap:6px 20px;margin:0}
-.detail dt{font-family:var(--font-mono);font-size:var(--t-label);color:var(--mute)}
-.detail dd{margin:0}
-.detail .cover{display:none}
-
-.stage-wrap{position:sticky;top:24px}
-.stage{position:relative;aspect-ratio:4/5;background:var(--panel);border-radius:6px;overflow:hidden}
-.stage .cover{position:absolute;inset:0;opacity:0;transition:opacity .4s ease}
-.stage .cover.on{opacity:1}
-.cover svg{display:block;width:100%;height:100%}
-.caption{display:flex;justify-content:space-between;gap:16px;margin-top:12px}
-
-/* 能力 */
+.cta:hover{background:var(--accent);gap:18px}
 .skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:40px 32px}
 .skills h3{font:700 1.375rem/1.3 var(--font-display);margin-bottom:12px;padding-top:16px;border-top:2px solid var(--ink)}
 .skills ul{margin:0;padding:0;list-style:none;color:var(--mute)}
 .skills li{padding-block:2px}
-
-/* 關於 */
 .about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,96px)}
 .about h2{font:700 var(--t-h2)/1.2 var(--font-display);letter-spacing:-.02em;margin-bottom:24px}
 .about p{margin:0 0 1.2em;max-width:34em}
 .timeline{margin:0;display:grid;gap:0}
-.timeline div{display:grid;grid-template-columns:9ch 1fr;gap:16px;padding-block:16px;border-top:1px solid var(--line)}
-.timeline div:last-child{border-bottom:1px solid var(--line)}
+.timeline div{display:grid;grid-template-columns:minmax(9ch,17ch) 1fr;gap:16px;padding-block:16px;border-top:1px solid var(--line)}
+.timeline div:first-child{border-top:0}
 .timeline dt{font-family:var(--font-mono);font-size:var(--t-label);color:var(--mute);padding-top:3px}
 .timeline dd{margin:0}
 .timeline b{font-weight:700}
-
-/* 聯絡 */
 .contact{border-top:1px solid var(--line)}
 .mail{
   display:inline-block;margin-block:16px 28px;
@@ -147,268 +143,1549 @@ button.copy{
   border:0;border-radius:999px;padding:12px 18px;cursor:pointer;transition:background .2s;
 }
 button.copy:hover{background:var(--accent)}
+
+/* 履歷頁 */
+.rs{padding-block:clamp(32px,5vw,64px) 24px}
+.rs-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:24px 40px;padding-bottom:28px;border-bottom:2px solid var(--ink)}
+.rs-head h1{font:800 clamp(2.5rem,6vw,4.5rem)/1.1 var(--font-display);letter-spacing:-.03em;margin-block:8px}
+.rs-role{font:700 var(--t-lead)/1.4 var(--font-display);margin:0;color:var(--accent)}
+.rs-meta{display:grid;gap:6px;justify-items:start;font-size:.9375rem}
+.rs-meta a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.rs-meta a:hover{color:var(--accent)}
+.rs-sum{margin:28px 0 0;max-width:46em}
+.rs-sec{display:grid;grid-template-columns:minmax(110px,190px) minmax(0,1fr);gap:12px clamp(24px,5vw,64px);padding-block:32px;border-bottom:1px solid var(--line)}
+.rs-sec:first-of-type{margin-top:32px;border-top:1px solid var(--line)}
+.rs-sec h2{font:700 1.125rem/1.5 var(--font-display)}
+.rs ul{margin:0;padding-left:1.15em}
+.rs li{padding-block:3px}
+.rs-skill,.rs-edu{list-style:none;padding-left:0!important}
+.rs-skill li,.rs-edu li{padding-block:7px}
+.rs-job+.rs-job{margin-top:36px}
+.rs-job h3{font:700 1.1875rem/1.45 var(--font-display)}
+.rs-job .mono{margin:2px 0 10px}
+.rs-job p{margin:0 0 .6em}
+.rs-rel{margin:12px 0 0}
+.rs-rel a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.rs-rel a:hover{color:var(--accent)}
+.rs-works{border-bottom:0}
+.rs-works .rs-rel{margin:0}
+@media (max-width:700px){.rs-sec{grid-template-columns:minmax(0,1fr)}}
+@media print{
+  .bg,.top,footer,.rs-print,.rs-works,.rs-rel,#v-home,#v-works,#v-view{display:none!important}
+  body{background:#fff!important;color:#000!important}
+  .rs{padding:0}
+  .rs-sec,.rs-job{break-inside:avoid}
+  :root{--ink:#000;--mute:#444;--line:#bbb;--accent:#000}
+}
+
+/* 作品頁 */
+.works-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 24px;margin-bottom:36px}
+.works-head h1{font:800 clamp(2.25rem,6vw,4.5rem)/1.1 var(--font-display);letter-spacing:-.03em}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:40px 28px}
+.card{display:grid;gap:14px;text-decoration:none;align-content:start}
+.card .cover{position:relative;aspect-ratio:4/5;background:var(--panel);border-radius:6px;overflow:hidden;transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.card:hover .cover,.card:focus-visible .cover{transform:translateY(-6px)}
+.cover svg,.cover img{display:block;width:100%;height:100%;object-fit:cover}
+.badge{
+  position:absolute;left:12px;bottom:12px;display:inline-flex;gap:8px;align-items:center;
+  padding:8px 12px;border-radius:999px;background:var(--paper);color:var(--ink);transition:background .2s,color .2s;
+}
+.card:hover .badge,.card:focus-visible .badge{background:var(--accent);color:#fff}
+.meta{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;align-items:baseline}
+.meta h3{font:700 var(--t-card)/1.35 var(--font-display);letter-spacing:-.01em}
+.meta .sub{grid-column:2}
+
+/* 手機預覽頁 */
+#v-view>section{padding-block:28px 56px}
+.view-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 16px;margin-bottom:20px}
+.fs-btn{font:500 var(--t-label)/1 var(--font-mono);color:var(--ink);background:none;border:1px solid var(--line);border-radius:999px;padding:11px 18px;cursor:pointer;transition:border-color .2s,color .2s}
+.fs-btn:hover{border-color:var(--accent);color:var(--accent)}
+.back{display:inline-flex;gap:8px;font-family:var(--font-mono);font-size:var(--t-label);color:var(--mute);text-decoration:none}
+.back:hover{color:var(--accent)}
+.phone-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:start}
+.p-info{display:grid;gap:20px;align-content:start;max-width:34em}
+.p-info h2{font:800 clamp(1.75rem,3.6vw,3rem)/1.2 var(--font-display);letter-spacing:-.025em}
+.p-info p{margin:0}
+.p-info dl{display:grid;grid-template-columns:max-content 1fr;gap:8px 20px;margin:0;padding-top:20px;border-top:1px solid var(--line)}
+.p-info dt{font-family:var(--font-mono);font-size:var(--t-label);color:var(--mute);padding-top:3px}
+.p-info dd{margin:0}
+.pager{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px}
+.pager a{
+  font:500 var(--t-label)/1 var(--font-mono);text-decoration:none;color:var(--ink);
+  padding:12px 18px;border:1px solid var(--line);border-radius:999px;transition:border-color .2s,color .2s;
+}
+.pager a:hover{border-color:var(--accent);color:var(--accent)}
+.phone-col{display:flex;flex-direction:column;align-items:center;gap:16px}
+.phone-fit{position:relative}
+.swap{animation:rise .6s cubic-bezier(.2,.7,.2,1) both}
+
+.phone{
+  position:absolute;left:0;top:0;width:414px;height:868px;padding:12px;border-radius:58px;
+  background:#0B0C0D;transform-origin:0 0;
+  box-shadow:0 40px 70px -28px rgba(0,0,0,.45),inset 0 0 0 2px #2A2C2F;
+}
+.screen{
+  width:390px;height:844px;border-radius:46px;overflow-y:auto;overflow-x:hidden;background:#fff;
+  scrollbar-width:none;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;
+}
+.screen::-webkit-scrollbar{display:none}
+/* 短影音：不套手機外框，直接用 9:16 的播放器（寬 390，高 693.33） */
+.phone.is-bare{width:390px;height:693.33px;padding:0;border-radius:24px;background:#000;box-shadow:0 40px 70px -28px rgba(0,0,0,.45)}
+.phone.is-bare .notch,.phone.is-bare .bar,.phone.is-bare .home-ind{display:none}
+.screen.is-bare{height:693.33px;border-radius:24px}
+.screen iframe{display:block;width:100%;height:100%;border:0}
+.notch{position:absolute;top:22px;left:50%;width:112px;height:32px;border-radius:20px;background:#0B0C0D;transform:translateX(-50%);z-index:3}
+.bar{
+  position:absolute;top:25px;left:42px;right:42px;z-index:2;display:flex;justify-content:space-between;align-items:center;
+  color:var(--bar,#fff);font:700 15px/1 var(--font-display);pointer-events:none;
+}
+.bar-r{display:flex;gap:5px;align-items:center}
+.bar-r i{display:block;width:4px;height:10px;border-radius:1px;background:currentColor}
+.bar-r i:nth-child(1){height:6px}.bar-r i:nth-child(2){height:8px}
+.bar-r b{display:block;width:24px;height:11px;border-radius:3px;border:1.5px solid currentColor;margin-left:4px;position:relative}
+.bar-r b::after{content:"";position:absolute;inset:1.5px;border-radius:1px;background:currentColor;right:5px}
+.home-ind{position:absolute;bottom:20px;left:50%;width:128px;height:5px;border-radius:3px;background:var(--bar,#fff);opacity:.55;transform:translateX(-50%);z-index:2;pointer-events:none}
+
+/* ===== 手機裡的網頁範例（獨立的樣式，不受上面主題影響） ===== */
+.m{font:400 15px/1.6 var(--font-body);min-height:100%}
+.m *{box-sizing:border-box}
+.m h2,.m h3,.m p{margin:0}
+.m .burger{display:block;width:22px;height:2px;background:currentColor;box-shadow:0 7px 0 currentColor,0 -7px 0 currentColor}
+.m .btn{display:inline-block;padding:13px 22px;border-radius:999px;font-weight:700;font-size:15px}
+.m small{display:block;font-size:13px;opacity:.65}
+
+.m0{background:#F6F1E4;color:#1F3A2E}
+.m0 .hero{background:#1F3A2E;color:#EFE6D2;padding:84px 24px 36px;border-radius:0 0 28px 28px}
+.m0 .nav{display:flex;justify-content:space-between;align-items:center;font:700 18px/1 var(--font-display);letter-spacing:.14em}
+.m0 .bean{position:relative;width:148px;height:148px;border-radius:50%;background:#EFE6D2;margin:30px 0 26px}
+.m0 .bean::after{content:"";position:absolute;left:50%;top:12%;width:14px;height:76%;border-radius:14px;background:#1F3A2E;transform:translateX(-50%) rotate(14deg)}
+.m0 h2{font:800 40px/1.15 var(--font-display);letter-spacing:-.02em;margin-bottom:10px}
+.m0 .hero p{opacity:.8;margin-bottom:22px}
+.m0 .btn{background:#EFE6D2;color:#1F3A2E}
+.m0 .sec{padding:30px 24px 8px}
+.m0 .sec h3{font:700 20px/1.3 var(--font-display);margin-bottom:8px}
+.m0 .row{display:flex;justify-content:space-between;gap:16px;align-items:baseline;padding:14px 0;border-bottom:1px solid rgba(31,58,46,.16)}
+.m0 .row em{font-style:normal;font-weight:700;white-space:nowrap}
+.m0 .info{margin:24px;padding:22px;border-radius:20px;background:#1F3A2E;color:#EFE6D2}
+.m0 .info h3{font:700 20px/1.3 var(--font-display);margin-bottom:8px}
+.m0 .info .btn{margin-top:14px;background:#EFE6D2;color:#1F3A2E}
+.m0 .foot{padding:12px 24px 56px;font-size:13px;opacity:.6}
+
+.m1{background:#F3F4FA;color:#121413}
+.m1 .hd1{background:#2B3BFF;color:#fff;padding:86px 24px 26px;border-radius:0 0 28px 28px}
+.m1 .hd1 .l{display:flex;justify-content:space-between;font-size:14px;opacity:.85}
+.m1 .big{font:800 42px/1.15 var(--font-display);letter-spacing:-.02em;margin:10px 0 2px}
+.m1 .chart{display:flex;align-items:flex-end;gap:10px;height:112px;margin-top:22px}
+.m1 .chart i{flex:1;border-radius:6px 6px 2px 2px;background:rgba(255,255,255,.35)}
+.m1 .chart i.on{background:#fff}
+.m1 .days{display:flex;gap:10px;margin-top:6px;font-size:12px;opacity:.8}
+.m1 .days span{flex:1;text-align:center}
+.m1 .list{padding:26px 24px 8px}
+.m1 .list h3{font:700 18px/1.3 var(--font-display);margin-bottom:6px}
+.m1 .tx{display:flex;align-items:center;gap:14px;padding:12px 0}
+.m1 .av{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-weight:700;color:#fff}
+.m1 .tx span{flex:1}
+.m1 .tx em{font-style:normal;font-weight:700}
+.m1 .bud{padding:10px 0}
+.m1 .bud div{display:flex;justify-content:space-between;font-size:14px;margin-bottom:8px}
+.m1 .bud i{display:block;height:8px;border-radius:4px;background:#DDE0F0;overflow:hidden}
+.m1 .bud u{display:block;height:100%;border-radius:4px;background:#2B3BFF}
+.m1 .tabs{position:sticky;bottom:0;display:flex;justify-content:space-around;padding:14px 0 30px;margin-top:20px;background:#fff;border-top:1px solid #E3E4EE;font-size:13px}
+.m1 .tabs b{color:#2B3BFF}
+
+.m2{background:#FF5A36;color:#121413}
+.m2 .hero{padding:90px 24px 0}
+.m2 .date{font:500 14px/1.4 var(--font-mono);letter-spacing:.04em}
+.m2 h2{font:800 62px/1 var(--font-display);letter-spacing:-.04em;margin:10px 0 24px}
+.m2 .spines{display:flex;align-items:flex-end;gap:6px;height:210px;border-bottom:4px solid #121413}
+.m2 .spines i{display:block}
+.m2 .sched{background:#F3F3EF;padding:28px 24px 56px}
+.m2 .sched h3{font:700 20px/1.3 var(--font-display);margin-bottom:10px}
+.m2 .it{display:grid;grid-template-columns:62px 1fr;gap:12px;padding:14px 0;border-bottom:1px solid #D3D5CE}
+.m2 .it span{font:500 13px/1.8 var(--font-mono)}
+.m2 .btn{margin-top:22px;background:#121413;color:#F3F3EF}
+
+.m3{background:#101214;color:#ECECE6}
+.m3 .hd{padding:88px 24px 22px}
+.m3 h2{font:800 48px/1.1 var(--font-display);letter-spacing:-.03em}
+.m3 .hd p{opacity:.65;font-size:14px}
+.m3 .sec{padding:18px 24px}
+.m3 .sec h3{font:500 12px/1 var(--font-mono);letter-spacing:.06em;opacity:.6;margin-bottom:14px;text-transform:uppercase}
+.m3 .sw{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.m3 .sw div{height:72px;border-radius:12px;padding:8px 10px;font:500 11px/1.3 var(--font-mono);display:flex;align-items:flex-end}
+.m3 .b{display:flex;flex-wrap:wrap;gap:10px}
+.m3 .b span{padding:12px 20px;border-radius:12px;font-weight:700;font-size:14px}
+.m3 .in{padding:14px 16px;border-radius:12px;border:1px solid #3A3F45;color:#9A9F9B;font-size:14px}
+.m3 .ty div{padding:8px 0;border-bottom:1px solid #23262A;display:flex;justify-content:space-between;align-items:baseline}
+.m3 .ty small{font:500 11px/1 var(--font-mono);opacity:.55}
+.m3 .cd{padding:18px;border-radius:16px;background:#1B1E22}
+.m3 .cd p{opacity:.7;font-size:14px;margin:4px 0 10px}
+.m3 .cd span{color:#8591FF;font-size:14px}
+.m3 .ts{display:flex;align-items:center;gap:10px;padding:14px 16px;border-radius:12px;background:#1B1E22;margin-bottom:10px;font-size:14px}
+.m3 .ts i{width:8px;height:8px;border-radius:50%;background:#2FB67C}
+.m3 .ts.er i{background:#FF5A36}
+.m3 .sp{display:flex;align-items:center;gap:12px;padding:6px 0}
+.m3 .sp i{display:block;height:12px;background:#2B3BFF;border-radius:2px}
+.m3 .sp small{font:500 11px/1 var(--font-mono);opacity:.55}
+.m3 .foot{padding:20px 24px 60px;font-size:13px;opacity:.5}
+
+.m4{background:#E4E1D8;color:#121413}
+.m4 .hero{padding:80px 24px 8px}
+.m4 .aa{font:800 196px/1 var(--font-display);letter-spacing:-.07em;margin-left:-6px}
+.m4 .chips{display:flex;gap:8px;margin:6px 0 24px}
+.m4 .chips span{padding:8px 14px;border-radius:999px;border:1.5px solid #121413;font:500 13px/1 var(--font-mono)}
+.m4 .chips span.on{background:#121413;color:#E4E1D8}
+.m4 .alpha{padding:0 24px;font:400 24px/1.5 var(--font-mono);word-break:break-all}
+.m4 .smp{padding:24px;display:grid;gap:14px}
+.m4 .smp div{padding-top:12px;border-top:1.5px solid #121413;font:400 18px/1.5 var(--font-mono)}
+.m4 .smp small{font-family:var(--font-mono)}
+.m4 .btn{margin:6px 24px 60px;background:#FF5A36;color:#121413}
+
+/* 作品分頁 */
+.wtabs{display:flex;flex-wrap:wrap;gap:8px;margin:0}
+.wtabs a{
+  display:inline-flex;align-items:baseline;gap:10px;padding:12px 20px;border-radius:999px;border:1px solid var(--line);
+  text-decoration:none;font:700 1rem/1 var(--font-display);transition:border-color .2s,color .2s,background .2s;
+}
+.wtabs a small{font:400 var(--t-label)/1 var(--font-mono);color:var(--mute)}
+.wtabs a:hover{border-color:var(--accent);color:var(--accent)}
+.wtabs a[aria-current="page"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.wtabs a[aria-current="page"] small{color:inherit;opacity:.7}
+.grid.t-desktop{grid-template-columns:repeat(auto-fill,minmax(min(100%,380px),1fr))}
+.grid.t-video{grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr))}
+.grid.t-desktop .card .cover{aspect-ratio:16/10}
+.grid.t-video .card .cover{aspect-ratio:9/16}
+.grid.t-banner,.grid.t-social,.grid.t-graphic,.grid.t-ui{grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr))}
+.grid.t-banner .card .cover,.grid.t-social .card .cover{aspect-ratio:4/5}
+.grid.t-banner .cover img,.grid.t-social .cover img{object-position:top}
+.wsub{display:flex;flex-wrap:wrap;gap:8px;margin:-12px 0 28px}
+.wsub button{font:500 var(--t-label)/1 var(--font-mono);letter-spacing:.04em;padding:9px 14px;border-radius:999px;border:1px solid var(--line,rgba(20,22,40,.16));background:transparent;color:var(--ink);cursor:pointer;transition:border-color .2s,color .2s,background .2s}
+.wsub button small{font:400 var(--t-label)/1 var(--font-mono);color:var(--mute);margin-left:6px}
+.wsub button:hover{border-color:var(--accent);color:var(--accent)}
+.wsub button[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.wsub button[aria-pressed="true"] small{color:inherit;opacity:.7}
+.grid-sub{grid-column:1/-1;display:flex;align-items:baseline;gap:10px;margin:8px 0 -4px;padding-top:20px;border-top:1px solid rgba(20,22,40,.12);font-size:var(--t-label);letter-spacing:.08em;color:var(--ink)}
+.grid-sub:first-child{margin-top:0;padding-top:0;border-top:0}
+.grid-sub small{font:400 var(--t-label)/1 var(--font-mono);color:var(--mute)}
+.grid.t-banner .card.land .cover{aspect-ratio:8/5}
+.grid-land{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 28px}
+@media(max-width:720px){.grid-land{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.grid-land{grid-template-columns:minmax(0,1fr)}}
+.grid.t-graphic,.grid.t-ui{grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+.grid.t-graphic .card .cover,.grid.t-ui .card .cover{aspect-ratio:4/3}
+.cover canvas{display:block;width:100%;height:100%;object-fit:cover}
+.thumb{position:absolute;left:0;top:0;width:1280px;height:800px;transform-origin:0 0;pointer-events:none;overflow:hidden;background:#fff}
+.dur{position:absolute;right:12px;top:12px;padding:6px 10px;border-radius:999px;background:rgba(0,0,0,.55);color:#fff}
+
+/* 電腦版預覽：瀏覽器視窗 */
+.browser{
+  position:absolute;left:0;top:0;width:1280px;height:804px;transform-origin:0 0;border-radius:14px;overflow:hidden;background:#fff;
+  box-shadow:0 40px 70px -30px rgba(0,0,0,.4),0 0 0 1px rgba(0,0,0,.14);
+}
+.chrome{height:44px;display:flex;align-items:center;gap:16px;padding:0 16px;background:#ECEDEA;border-bottom:1px solid #D3D5CE}
+.lights{display:flex;gap:8px}
+.lights i{display:block;width:12px;height:12px;border-radius:50%}
+.lights i:nth-child(1){background:#FF5F57}.lights i:nth-child(2){background:#FEBC2E}.lights i:nth-child(3){background:#28C840}
+.url{flex:0 1 560px;margin-inline:auto;padding:7px 16px;border-radius:8px;background:#fff;color:#5B5F5C;font:400 13px/1.2 var(--font-mono);text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.viewport{height:760px;overflow-y:auto;overflow-x:hidden;background:#fff;overscroll-behavior:contain}
+.viewport iframe{display:block;width:100%;height:100%;border:0}
+#v-view[data-mode="desktop"] .phone-layout{grid-template-columns:minmax(0,1fr)}
+#v-view[data-mode="desktop"] .p-info{max-width:46em}
+#v-view[data-mode="banner"] .phone-layout,#v-view[data-mode="social"] .phone-layout,#v-view[data-mode="graphic"] .phone-layout,#v-view[data-mode="ui"] .phone-layout{grid-template-columns:minmax(0,1fr)}
+#v-view[data-mode="banner"] .p-info,#v-view[data-mode="social"] .p-info,#v-view[data-mode="graphic"] .p-info,#v-view[data-mode="ui"] .p-info{order:-1;max-width:46em}
+/* Before / After 對照 */
+.cmp{flex:1 1 100%;max-width:600px;margin:0 auto 6px;display:grid;gap:12px;align-content:start;align-self:flex-start}
+.cmp-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.cmp-head b{font:700 14px/1.3 var(--font-display);letter-spacing:.02em}
+.cmp-stage{--p:50%;position:relative;aspect-ratio:var(--ar);overflow:hidden;border-radius:8px;background:#111;user-select:none;-webkit-user-select:none;box-shadow:0 30px 60px -34px rgba(0,0,0,.35),0 0 0 1px rgba(0,0,0,.08)}
+.cmp-stage img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:top;pointer-events:none}
+.cmp-stage .cmp-after{clip-path:inset(0 0 0 var(--p))}
+.cmp-line{position:absolute;top:0;bottom:0;left:var(--p);width:2px;margin-left:-1px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.22);pointer-events:none}
+.cmp-knob{position:absolute;top:50%;left:var(--p);width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:#fff;box-shadow:0 6px 18px rgba(0,0,0,.35);pointer-events:none;display:flex;align-items:center;justify-content:center;gap:5px}
+.cmp-knob i{display:block;width:3px;height:16px;border-radius:2px;background:var(--accent)}
+.cmp-tag{position:absolute;top:12px;padding:5px 10px;border-radius:999px;background:rgba(0,0,0,.68);color:#fff;font:700 11px/1 var(--font-mono,monospace);letter-spacing:.08em;pointer-events:none}
+.cmp-tag.l{left:12px}.cmp-tag.r{right:12px;background:var(--accent)}
+.cmp-range{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y;-webkit-appearance:none;appearance:none}
+.cmp-stage:focus-within{outline:3px solid var(--accent);outline-offset:3px}
+.ba-tag{position:absolute;left:12px;top:12px;padding:5px 9px;border-radius:999px;background:var(--accent);color:#fff;font-size:10px;letter-spacing:.08em}
+.bn-box{display:flex;flex-wrap:wrap;justify-content:center;gap:28px;width:100%}
+.bn-box[hidden]{display:none}
+.bn-fig{flex:1 1 320px;max-width:600px;margin:0}
+.bn-fig img{display:block;width:100%;height:auto;border-radius:8px;background:var(--panel);box-shadow:0 30px 60px -34px rgba(0,0,0,.35),0 0 0 1px rgba(0,0,0,.08)}
+.fs.is-banner{background:#15171A}
+.fs.is-banner .fs-exit{background:rgba(255,255,255,.92);color:#121413}
+.fs.is-banner .fs-exit small{background:rgba(18,20,19,.12)}
+.bn-fig.wide{flex:1 1 100%;max-width:1000px}
+.bn-fig.port{flex:0 1 560px}
+.bn-fig.tall{flex:0 1 380px}
+.fs-bn.col{flex-direction:column;flex-wrap:nowrap;align-items:center}
+.fs-bn.col img{width:min(1400px,calc(100vw - 32px))}
+.fs-bn.col img.port{width:min(560px,calc(100vw - 32px))}
+.fs-bn{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:24px;padding:36px 16px 96px}
+.fs-bn img{display:block;height:auto;width:min(1000px,calc((100vw - 32px - 24px*(var(--n,1) - 1))/var(--n,1)))}
+@media (max-width:760px){.fs-bn img{width:100%}}
+
+/* 短影音播放器 */
+.screen.is-video{overflow:hidden;background:#000}
+.vp{position:relative;width:100%;height:100%;background:#000;color:#fff;overflow:hidden;user-select:none;-webkit-user-select:none}
+.vp canvas,.vp video{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover}
+.vp-err{position:absolute;inset:0;z-index:4;display:grid;place-content:center;gap:10px;padding:32px;text-align:center;background:#16181A;color:#fff;font:500 14px/1.7 var(--font-body,sans-serif)}
+.vp-err code{font:500 12px/1.5 var(--font-mono);color:#B9C0FF;word-break:break-all}
+.vp-tap{position:absolute;inset:0;z-index:1;border:0;background:none;cursor:pointer}
+.vp-big{position:absolute;left:50%;top:46%;z-index:2;width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:50%;background:rgba(0,0,0,.45);display:grid;place-items:center;pointer-events:none;transition:opacity .25s}
+.vp-big::after{content:"";margin-left:6px;border-left:26px solid #fff;border-top:16px solid transparent;border-bottom:16px solid transparent}
+.vp.playing .vp-big{opacity:0}
+.vp-ui{position:absolute;left:0;right:0;bottom:0;z-index:3;padding:60px 22px 36px;background:linear-gradient(transparent,rgba(0,0,0,.62))}
+.vp-title{font:700 17px/1.4 var(--font-display);margin-bottom:10px}
+.vp-seek{position:relative;height:24px;display:flex;align-items:center;cursor:pointer;touch-action:none}
+.vp-seek::before{content:"";position:absolute;left:0;right:0;height:4px;border-radius:2px;background:rgba(255,255,255,.3)}
+.vp-seek i{position:absolute;left:0;height:4px;width:0;border-radius:2px;background:#fff}
+.vp-row{display:flex;justify-content:space-between;align-items:center;margin-top:6px;font:500 12px/1 var(--font-mono)}
+.vp-row button{font:500 12px/1 var(--font-mono);color:#fff;background:rgba(255,255,255,.18);border:0;border-radius:999px;padding:9px 14px;cursor:pointer}
+.vp-row button:hover{background:rgba(255,255,255,.3)}
+
+/* 全屏瀏覽：以螢幕的真實尺寸呈現電腦版網頁（不縮放） */
+.fs{position:fixed;inset:0;z-index:200;background:#fff;overflow:auto;overscroll-behavior:contain}
+.fs-body iframe{display:block;width:100vw;height:100vh;border:0}
+.fs .dk{width:100%;min-width:1280px}
+.fs .dk1 .dk-side{height:calc(100vh - 66px)}
+.fs-exit{
+  position:fixed;bottom:22px;right:22px;z-index:201;display:inline-flex;align-items:center;gap:10px;
+  padding:11px 16px;border:0;border-radius:999px;background:rgba(18,20,19,.86);color:#fff;
+  font:500 13px/1 var(--font-mono);cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.25);transition:opacity .35s;
+}
+.fs-exit small{padding:3px 6px;border-radius:5px;background:rgba(255,255,255,.18);font:inherit;font-size:11px}
+.fs.is-phone{background:#15171A}
+.fs.is-phone .fs-exit{background:rgba(255,255,255,.92);color:#121413}
+.fs.is-phone .fs-exit small{background:rgba(18,20,19,.12)}
+.fs-stage{min-height:100%;display:grid;place-items:center;padding:36px 16px}
+.fs .phone{position:relative;left:auto;top:auto}
+.fs.fs-bleed .fs-stage{display:block;padding:0}
+.fs.fs-bleed .phone{width:100%;height:100vh;height:100dvh;padding:0;border-radius:0;box-shadow:none;background:#fff}
+.fs.fs-bleed .notch,.fs.fs-bleed .bar,.fs.fs-bleed .home-ind{display:none}
+.fs.fs-bleed .screen{width:100%;height:100%;border-radius:0}
+.fs.is-video{background:#000}
+.fs.is-video .fs-exit{bottom:auto;top:20px}
+.fs-vstage{width:100%;height:100vh;height:100dvh;display:flex;align-items:center;justify-content:center;background:#000}
+.fs-vbox{position:relative;height:min(100vh,calc(100vw * 16 / 9));height:min(100dvh,calc(100vw * 16 / 9));aspect-ratio:9/16;background:#000;overflow:hidden}
+.fs-vbox .vp{width:100%;height:100%}
+.fs-vbox .vp-ui{padding:80px clamp(18px,4vw,32px) clamp(24px,4vh,44px)}
+.fs-vbox .vp-title{font-size:clamp(17px,2.4vh,22px)}
+.fs-exit.idle{opacity:0}
+.fs-exit.idle:focus-visible,.fs-exit:hover{opacity:1}
+
+/* ===== 電腦版網頁範例（獨立樣式） ===== */
+.dk{width:1280px;font:400 16px/1.7 var(--font-body)}
+.dk *{box-sizing:border-box}
+.dk h2,.dk h3,.dk p{margin:0}
+.dk-btn{display:inline-block;padding:14px 26px;border-radius:999px;font-weight:700;font-size:15px;background:#1F3A2E;color:#EFE6D2}
+.dk-btn.ghost{background:none;color:inherit;border:1.5px solid currentColor;margin-left:12px}
+
+.dk0{background:#F6F1E4;color:#1F3A2E}
+.dk0 .dk-nav{display:flex;align-items:center;justify-content:space-between;padding:26px 64px;font:700 20px/1 var(--font-display);letter-spacing:.14em}
+.dk0 .dk-links{display:flex;gap:36px;font:400 15px/1 var(--font-body);letter-spacing:0}
+.dk0 .dk-hero{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding:40px 64px 80px}
+.dk0 .dk-kicker{font:500 13px/1 var(--font-mono);letter-spacing:.1em;opacity:.7}
+.dk0 h2{font:800 132px/1.02 var(--font-display);letter-spacing:-.04em;margin:22px 0 24px}
+.dk0 .dk-hero p{font-size:19px;max-width:30em;opacity:.8;margin-bottom:32px}
+.dk0 .dk-hero-r{display:grid;place-items:center;height:520px;border-radius:32px;background:#1F3A2E}
+.dk0 .dk-bean{position:relative;width:330px;height:330px;border-radius:50%;background:#EFE6D2}
+.dk0 .dk-bean::after{content:"";position:absolute;left:50%;top:12%;width:30px;height:76%;border-radius:30px;background:#1F3A2E;transform:translateX(-50%) rotate(14deg)}
+.dk0 .dk-sec{padding:60px 64px}
+.dk0 .dk-sec h3{font:800 44px/1.2 var(--font-display);letter-spacing:-.02em;margin-bottom:28px}
+.dk0 .dk-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.dk0 .dk-card{padding:24px;border-radius:20px;background:#fff}
+.dk0 .dk-dot{width:56px;height:56px;margin-bottom:64px;border-radius:50%}
+.dk0 .dk-card b{display:block;font-size:19px}
+.dk0 .dk-card small{display:block;margin-bottom:14px;opacity:.65}
+.dk0 .dk-card em{font-style:normal;font-weight:700}
+.dk0 .dk-story{display:grid;grid-template-columns:1fr 1fr;gap:64px;padding:90px 64px;background:#1F3A2E;color:#EFE6D2}
+.dk0 .dk-story h3{font:800 52px/1.2 var(--font-display);letter-spacing:-.02em}
+.dk0 .dk-story p{margin-bottom:18px;font-size:18px;opacity:.8}
+.dk0 .dk-stats{display:flex;gap:48px;margin-top:30px}
+.dk0 .dk-stats b{display:block;font:800 52px/1 var(--font-display)}
+.dk0 .dk-stats small{opacity:.7}
+.dk0 .dk-visit{display:grid;grid-template-columns:1fr 1.2fr;gap:48px;align-items:center}
+.dk0 .dk-map{position:relative;height:320px;border-radius:20px;background:repeating-linear-gradient(0deg,#E2D9BF 0 1px,transparent 1px 40px),repeating-linear-gradient(90deg,#E2D9BF 0 1px,transparent 1px 40px),#EDE6D0}
+.dk0 .dk-map i{position:absolute;left:52%;top:44%;width:28px;height:28px;border-radius:50% 50% 50% 0;background:#1F3A2E;transform:rotate(-45deg)}
+.dk0 .dk-foot{display:flex;justify-content:space-between;padding:48px 64px 64px;font-size:14px;opacity:.7}
+
+.dk1{background:#fff;color:#121413}
+.dk1 .dk-top{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:24px;padding:18px 40px;border-bottom:1px solid #E4E5E0;background:#fff}
+.dk1 .dk-top b{font:800 22px/1 var(--font-display)}
+.dk1 .dk-search{flex:0 1 360px;margin-left:40px;padding:10px 16px;border-radius:10px;background:#F1F2EE;color:#7A7E7B;font-size:14px}
+.dk1 .dk-pill{margin-left:auto;padding:6px 12px;border-radius:999px;background:#2B3BFF;color:#fff;font:500 12px/1 var(--font-mono)}
+.dk1 .dk-wrap{display:grid;grid-template-columns:240px 1fr}
+.dk1 .dk-side{position:sticky;top:66px;align-self:start;height:694px;padding:28px 24px;border-right:1px solid #E4E5E0;display:flex;flex-direction:column;gap:2px;font-size:15px}
+.dk1 .dk-side small{margin:18px 0 8px;font:500 11px/1 var(--font-mono);letter-spacing:.08em;color:#7A7E7B;text-transform:uppercase}
+.dk1 .dk-side span{padding:7px 12px;border-radius:8px}
+.dk1 .dk-side span.on{background:#EEF0FF;color:#2B3BFF;font-weight:700}
+.dk1 .dk-main{max-width:960px;padding:48px 64px 80px}
+.dk1 .dk-crumb{font:500 13px/1 var(--font-mono);color:#7A7E7B}
+.dk1 h2{margin:14px 0 12px;font:800 56px/1.1 var(--font-display);letter-spacing:-.03em}
+.dk1 .dk-lead{margin-bottom:32px;font-size:18px;color:#4B4F4C}
+.dk1 h3{margin:48px 0 16px;font:700 26px/1.3 var(--font-display)}
+.dk1 .dk-prev{display:flex;align-items:center;gap:14px;padding:48px;border-radius:16px;border:1px solid #E4E5E0;background:#F6F7F3}
+.dk1 .dk-prev span{padding:13px 22px;border-radius:12px;font-weight:700;font-size:15px}
+.dk1 pre{margin:16px 0 0;padding:20px 24px;border-radius:14px;background:#101214;color:#D8DAD6;font:400 14px/1.7 var(--font-mono);overflow:hidden}
+.dk1 table{width:100%;border-collapse:collapse;font-size:15px}
+.dk1 th,.dk1 td{padding:14px 12px;border-bottom:1px solid #E4E5E0;text-align:left}
+.dk1 th{font:500 12px/1 var(--font-mono);color:#7A7E7B}
+.dk1 td code{padding:2px 8px;border-radius:6px;background:#F1F2EE;font:500 13px var(--font-mono)}
+.dk1 .dk-in{padding:48px;border-radius:16px;border:1px solid #E4E5E0;background:#F6F7F3}
+.dk1 .dk-in div{max-width:360px;padding:13px 16px;border-radius:12px;border:1.5px solid #2B3BFF;background:#fff;color:#7A7E7B}
+.dk1 .dk-sw{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+.dk1 .dk-sw div{display:flex;align-items:flex-end;height:96px;padding:10px;border-radius:12px;font:500 11px/1.3 var(--font-mono)}
+.dk1 .dk-do{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.dk1 .dk-do div{padding:22px;border-radius:14px;border:1px solid #E4E5E0}
+.dk1 .dk-do b{display:block;margin-bottom:6px}
+
+.dk2{background:#F3F3EF;color:#121413}
+.dk2 .dk-nav{display:flex;justify-content:space-between;align-items:center;padding:26px 64px;background:#FF5A36;font:800 20px/1 var(--font-display)}
+.dk2 .dk-nav span{font:500 14px/1 var(--font-mono)}
+.dk2 .dk-hero{padding:20px 64px 0;background:#FF5A36}
+.dk2 .dk-date{font:500 16px/1 var(--font-mono);letter-spacing:.05em}
+.dk2 h2{margin:18px 0 36px;font:800 250px/.95 var(--font-display);letter-spacing:-.06em}
+.dk2 .dk-spines{display:flex;align-items:flex-end;gap:10px;height:230px;border-bottom:6px solid #121413}
+.dk2 .dk-spines i{display:block;flex:1 1 auto}
+.dk2 .dk-sch{padding:90px 64px}
+.dk2 h3{margin-bottom:28px;font:800 52px/1.2 var(--font-display);letter-spacing:-.03em}
+.dk2 .dk-days{display:flex;gap:12px;margin-bottom:24px}
+.dk2 .dk-days span{padding:12px 22px;border-radius:999px;border:1.5px solid #121413;font:500 14px/1 var(--font-mono)}
+.dk2 .dk-days span.on{background:#121413;color:#F3F3EF}
+.dk2 .dk-it{display:grid;grid-template-columns:140px 1fr 220px;gap:24px;align-items:baseline;padding:20px 0;border-top:1.5px solid #121413}
+.dk2 .dk-it span{font:500 15px/1 var(--font-mono)}
+.dk2 .dk-it b{font:700 24px/1.3 var(--font-display)}
+.dk2 .dk-spk{padding:90px 64px;background:#121413;color:#F3F3EF}
+.dk2 .dk-spk h3{color:#F3F3EF}
+.dk2 .dk-spkg{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.dk2 .dk-spkg>div{overflow:hidden;border-radius:16px;background:#1B1E22}
+.dk2 .dk-av{height:220px}
+.dk2 .dk-spkg p{padding:16px 18px 20px}
+.dk2 .dk-spkg small{display:block;opacity:.65}
+.dk2 .dk-tix{padding:90px 64px}
+.dk2 .dk-tixg{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.dk2 .dk-tixg>div{padding:30px;border-radius:20px;border:1.5px solid #121413;background:#fff}
+.dk2 .dk-tixg b{display:block;margin:10px 0;font:800 36px/1.1 var(--font-display)}
+.dk2 .dk-foot{display:flex;justify-content:space-between;padding:40px 64px 56px;background:#FF5A36;font-size:14px}
+
 footer{padding-block:28px 40px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px}
 
 @media (max-width:859px){
-  .work{grid-template-columns:minmax(0,1fr)}
-  .stage-wrap{display:none}
-  .detail{padding-left:0}
-  .detail .cover{display:block;aspect-ratio:4/3;border-radius:6px;overflow:hidden;background:var(--panel)}
-  .proj summary{grid-template-columns:3.2ch minmax(0,1fr);}
-  .proj summary .cat,.proj summary .yr{grid-column:2}
   .about{grid-template-columns:minmax(0,1fr)}
   .status{order:3;width:100%}
+  .phone-layout{grid-template-columns:minmax(0,1fr)}
+  .phone-col{order:-1}
 }
 @media (prefers-reduced-motion:reduce){
-  .rise,.dot{animation:none}
-  .proj .t,.stage .cover,.mail{transition:none}
+  .rise,.dot,.bg i,.swap{animation:none}
+  .mail,.card .cover,.cta{transition:none}
   html{scroll-behavior:auto}
 }
 </style>
 </head>
 <body>
 
+<div class="bg" aria-hidden="true"><i></i><i></i><i></i></div>
+
 <header class="wrap top">
-  <a class="brand" href="#top">你的名字</a>
+  <a class="brand" href="#home">YUWEN-HUNG</a>
   <nav aria-label="主選單">
-    <a href="#work">作品</a>
-    <a href="#about">關於</a>
-    <a href="#contact">聯絡</a>
+    <a href="#home" data-nav="home">首頁</a>
+    <a href="#works" data-nav="works">作品</a>
+    <a href="#resume" data-nav="resume">履歷</a>
   </nav>
-  <span class="mono status"><span class="dot" aria-hidden="true"></span>接案中，2027 年 1 月起可排案</span>
+  <span class="mono status"><span class="dot" aria-hidden="true"></span>求職中，錄取後隨時可上班</span>
 </header>
 
-<main id="top">
-  <section class="wrap hero">
-    <p class="mono rise" style="--d:0">Product &amp; Brand Designer / 台北</p>
-    <h1 class="rise" style="--d:1">把複雜的事，<br>設計成讓人<em>想點開</em>的樣子。</h1>
-    <p class="lead rise" style="--d:2">我是你的名字，專注在品牌識別與數位產品介面。從訪談、視覺到前端實作，我可以一路帶到上線，中間不需要再轉手。</p>
-    <ul class="facts mono rise" style="--d:3">
-      <li>6 年品牌與產品設計經驗</li>
-      <li>Figma · Illustrator · HTML/CSS</li>
-      <li>中文 / English</li>
-    </ul>
-  </section>
+<main>
 
-  <section class="wrap" id="work" style="padding-top:clamp(24px,4vw,48px)">
-    <div class="sec-head">
-      <h2>精選作品</h2>
-      <span class="mono">5 件 · 2024–2026（範例內容，請替換）</span>
-    </div>
+  <!-- 第一頁：首頁 -->
+  <div id="v-home">
+    <section class="wrap hero">
+      <h1 class="rise" style="--d:1" tabindex="-1">從平面設計到 UI/UX，<br>把需求變成<em>好使用</em>的設計。</h1>
+      <p class="lead rise" style="--d:2">自 2020 年起投入數位產品設計，作品以賽事直播 App 與海外數位娛樂平台的介面為主；也具備前端開發基礎，橫向協作企劃、工程、視覺與產品單位，從需求溝通、規格制定到最終測試驗證，確保設計落地。</p>
+      <ul class="facts mono rise" style="--d:4">
+        <li>2020 年起投入數位產品設計</li>
+        <li>Figma · Photoshop · After Effects · HTML / CSS / React</li>
+        <li>曾代理組長，協助帶領 5 人團隊</li>
+      </ul>
+      <a class="cta rise" style="--d:5" href="#works">查看作品</a>
+    </section>
 
-    <div class="work">
-      <ol class="index">
-        <li>
-          <details class="proj" name="work" open data-title="Kōbō 咖啡品牌識別" data-tag="品牌識別">
-            <summary>
-              <span class="mono">01</span>
-              <span class="t">Kōbō 咖啡品牌識別</span>
-              <span class="mono cat">品牌識別</span>
-              <span class="mono yr">2026</span>
-            </summary>
-            <div class="detail">
-              <div class="cover" data-cover="0"></div>
-              <p>為台北新開幕的自家烘焙咖啡店建立識別系統：標誌、包裝、菜單與店內導引。以「一顆豆子的剖面」作為核心圖形，讓同一個形狀能在杯套、貼紙與招牌上延伸。</p>
-              <dl>
-                <dt>角色</dt><dd>品牌設計主導</dd>
-                <dt>時程</dt><dd>8 週</dd>
-                <dt>成果</dt><dd>開幕首月社群自然聲量成長 3 倍，包裝改版後回購率提升 18%</dd>
-              </dl>
-            </div>
-          </details>
-        </li>
-        <li>
-          <details class="proj" name="work" data-title="行動理財 App 介面重設計" data-tag="產品設計">
-            <summary>
-              <span class="mono">02</span>
-              <span class="t">行動理財 App 介面重設計</span>
-              <span class="mono cat">產品設計</span>
-              <span class="mono yr">2026</span>
-            </summary>
-            <div class="detail">
-              <div class="cover" data-cover="1"></div>
-              <p>把首頁從「功能清單」改成「這個月發生了什麼」。重新整理資訊層級，記帳流程從 5 步縮到 2 步，並在 iOS 與 Android 上維持一致的互動。</p>
-              <dl>
-                <dt>角色</dt><dd>UX / UI 設計、原型</dd>
-                <dt>時程</dt><dd>12 週</dd>
-                <dt>成果</dt><dd>記帳完成率由 61% 提升到 84%</dd>
-              </dl>
-            </div>
-          </details>
-        </li>
-        <li>
-          <details class="proj" name="work" data-title="城市書展視覺與展場" data-tag="視覺與展場">
-            <summary>
-              <span class="mono">03</span>
-              <span class="t">城市書展視覺與展場</span>
-              <span class="mono cat">視覺與展場</span>
-              <span class="mono yr">2025</span>
-            </summary>
-            <div class="detail">
-              <div class="cover" data-cover="2"></div>
-              <p>以「書脊」為主視覺，設計主海報、導覽地圖與展位標示。同一套規則同時用在 A1 海報與 3 公尺高的入口裝置。</p>
-              <dl>
-                <dt>角色</dt><dd>視覺設計、展場標示</dd>
-                <dt>時程</dt><dd>6 週</dd>
-                <dt>成果</dt><dd>四天展期入場 4.2 萬人次</dd>
-              </dl>
-            </div>
-          </details>
-        </li>
-        <li>
-          <details class="proj" name="work" data-title="Grid 設計系統" data-tag="設計系統">
-            <summary>
-              <span class="mono">04</span>
-              <span class="t">Grid 設計系統</span>
-              <span class="mono cat">設計系統</span>
-              <span class="mono yr">2025</span>
-            </summary>
-            <div class="detail">
-              <div class="cover" data-cover="3"></div>
-              <p>為 SaaS 團隊整理散落在 6 個產品裡的元件，建立 Figma 元件庫與對應的 CSS 變數，設計與前端用同一份 token。</p>
-              <dl>
-                <dt>角色</dt><dd>系統設計、前端 token 實作</dd>
-                <dt>時程</dt><dd>10 週</dd>
-                <dt>成果</dt><dd>新頁面從設計到上線的時間縮短一半</dd>
-              </dl>
-            </div>
-          </details>
-        </li>
-        <li>
-          <details class="proj" name="work" data-title="Dust Mono 實驗字體" data-tag="字體設計">
-            <summary>
-              <span class="mono">05</span>
-              <span class="t">Dust Mono 實驗字體</span>
-              <span class="mono cat">字體設計</span>
-              <span class="mono yr">2024</span>
-            </summary>
-            <div class="detail">
-              <div class="cover" data-cover="4"></div>
-              <p>個人實驗專案：一套帶有手作顆粒感的等寬拉丁字體，共 3 個字重。字型檔與試排頁面公開在個人網站。</p>
-              <dl>
-                <dt>角色</dt><dd>獨立完成</dd>
-                <dt>時程</dt><dd>利用業餘時間，約 5 個月</dd>
-                <dt>成果</dt><dd>入選當年度獨立字體選集</dd>
-              </dl>
-            </div>
-          </details>
-        </li>
-      </ol>
-
-      <aside class="stage-wrap" aria-hidden="true">
-        <div class="stage">
-          <div class="cover on" data-cover="0"></div>
-          <div class="cover" data-cover="1"></div>
-          <div class="cover" data-cover="2"></div>
-          <div class="cover" data-cover="3"></div>
-          <div class="cover" data-cover="4"></div>
+    <section class="wrap">
+      <div class="skills">
+        <div>
+          <h3>UI／UX 設計</h3>
+          <ul><li>Wireframe 與 Prototyping</li><li>Design System 與元件規範</li><li>手機版介面改版、使用流程改善</li></ul>
         </div>
-        <div class="caption mono"><span id="cap-title">Kōbō 咖啡品牌識別</span><span id="cap-count">01 / 05</span></div>
-      </aside>
-    </div>
-  </section>
+        <div>
+          <h3>視覺與動態</h3>
+          <ul><li>活動頁長圖、Banner、社群圖文</li><li>動態 UI、SVGA 動畫</li><li>影片剪輯</li></ul>
+        </div>
+        <div>
+          <h3>工具與前端</h3>
+          <ul><li>Figma、Adobe XD</li><li>Photoshop、Illustrator、After Effects</li><li>HTML、CSS、Bootstrap、JavaScript、React、Next.js</li></ul>
+        </div>
+      </div>
+    </section>
 
-  <section class="wrap">
-    <div class="skills">
-      <div>
-        <h3>品牌識別</h3>
-        <ul><li>標誌與視覺語言</li><li>包裝與印刷品</li><li>品牌規範手冊</li></ul>
+    <section class="wrap" id="about">
+      <div class="about">
+        <div>
+          <h2>關於我</h2>
+          <p>我是 YUWEN-HUNG，來自台南。從小熱愛創作，對色彩與美感特別敏銳。將藝術感與科技結合，從平面設計轉型投入 UI/UX。在 2024 年中參與資展國際前端工程師養成班，精進設計思維，讓我更擅長洞察使用者問題、拆解需求，並轉化為清晰的產品架構與使用流程。</p>
+          <p>我的生活圈重視為人處事，讓我培養出良好的溝通能力與責任感。在 2021 年初擔任了代理組長，這個階段訓練了我的同理心、耐心，以及臨場應變與兼顧上下層需求的能力，這些經歷成為我在設計中理解使用者的重要基礎。</p>
+          <a class="cta" href="#resume">查看完整履歷</a>
+        </div>
+        <dl class="timeline">
+          <div><dt>2022/12 – 2026/11</dt><dd><b>資深設計師</b><br><span class="mono">立翊資訊有限公司</span></dd></div>
+          <div><dt>2024/5 – 2024/10</dt><dd><b>前端工程師就業養成班</b><br><span class="mono">iSpan 資展國際</span></dd></div>
+          <div><dt>2020/7 – 2022/11</dt><dd><b>設計專員，代理組長</b><br><span class="mono">中佑資訊有限公司</span></dd></div>
+          <div><dt>2015/9 – 2019/6</dt><dd><b>文化設計與行銷系 學士</b><br><span class="mono">弘光科技大學</span></dd></div>
+        </dl>
       </div>
-      <div>
-        <h3>介面與互動</h3>
-        <ul><li>使用者訪談與流程</li><li>高擬真原型</li><li>網站與 App 介面</li></ul>
-      </div>
-      <div>
-        <h3>設計系統與前端</h3>
-        <ul><li>元件庫與 design token</li><li>HTML / CSS / JavaScript 實作</li><li>設計交付與驗收</li></ul>
-      </div>
-    </div>
-  </section>
+    </section>
 
-  <section class="wrap" id="about">
-    <div class="about">
-      <div>
-        <h2>關於我</h2>
-        <p>我做設計，也寫程式。這讓我在畫稿的時候，就知道這個東西做出來會是什麼樣子，也能直接和工程師用同一種語言討論取捨。</p>
-        <p>過去六年，我待過品牌顧問公司與產品團隊，現在以自由設計師的身份，和新創、獨立品牌與文化單位合作。比起大量產出，我更在意每個專案有沒有真的解決對方的問題。</p>
-        <p>工作之外，我喝很多咖啡，收集舊書的書衣，週末偶爾做字體。</p>
+    <section class="contact" id="contact">
+      <div class="wrap">
+        <a class="mail" id="mail" href="mailto:maroyumi0912@gmail.com">maroyumi0912@gmail.com</a>
+        <div class="links">
+          <button class="copy" id="copy" type="button">複製 Email</button>
+        </div>
       </div>
-      <dl class="timeline">
-        <div><dt>2023 –</dt><dd><b>自由設計師</b><br><span class="mono">品牌與數位產品</span></dd></div>
-        <div><dt>2020 – 2023</dt><dd><b>產品設計師</b><br><span class="mono">某某科技公司</span></dd></div>
-        <div><dt>2018 – 2020</dt><dd><b>視覺設計師</b><br><span class="mono">某某品牌顧問公司</span></dd></div>
-        <div><dt>2014 – 2018</dt><dd><b>視覺傳達設計系</b><br><span class="mono">某某大學</span></dd></div>
-      </dl>
-    </div>
-  </section>
+    </section>
+  </div>
 
-  <section class="contact" id="contact">
-    <div class="wrap">
-      <p class="mono">有專案想聊聊？通常一到兩個工作天內回覆。</p>
-      <a class="mail" id="mail" href="mailto:hello@example.com">hello@example.com</a>
-      <div class="links">
-        <button class="copy" id="copy" type="button">複製 Email</button>
-        <a href="https://www.behance.net/" rel="noopener">Behance</a>
-        <a href="https://github.com/" rel="noopener">GitHub</a>
-        <a href="https://www.linkedin.com/" rel="noopener">LinkedIn</a>
-        <a href="https://www.instagram.com/" rel="noopener">Instagram</a>
+  <!-- 第二頁：作品（依類型分頁） -->
+  <div id="v-works" hidden>
+    <section class="wrap">
+      <div class="works-head">
+        <h1 tabindex="-1">作品</h1>
+        <nav class="wtabs" id="wtabs" aria-label="作品類型"></nav>
       </div>
-    </div>
-  </section>
+      <nav class="wsub" id="wsub" aria-label="BANNER 版型" hidden></nav>
+      <div class="grid" id="grid"></div>
+    </section>
+  </div>
+
+  <!-- 履歷 -->
+  <div id="v-resume" hidden>
+    <section class="wrap rs">
+      <div class="rs-head">
+        <div>
+          <h1 tabindex="-1">YUWEN-HUNG</h1>
+          <p class="rs-role">UI 設計師・網頁設計師</p>
+        </div>
+        <div class="rs-meta">
+          <a href="mailto:maroyumi0912@gmail.com">maroyumi0912@gmail.com</a>
+          <span><b>希望職務</b>：UI 設計師、網頁設計師（全職、日班）</span>
+          <span><b>到職時間</b>：錄取後隨時可上班</span>
+        </div>
+      </div>
+      <p class="lead rs-sum">具備前端開發基礎的 UI 設計師，自 2020 年起投入數位產品設計，作品以賽事直播 App 與海外數位娛樂平台的介面為主。工作涵蓋 Wireframe、Prototype、元件狀態設計與活動視覺設計，並長期與前後端工程師、QA 協作。曾代理組長，協助帶領 5 人設計團隊。</p>
+
+      <div class="rs-sec">
+        <h2>專長</h2>
+        <ul class="rs-skill">
+          <li><b>UI／UX 設計</b>：Wireframe 與 Prototyping、Design System 與元件規範、手機版介面改版、使用流程改善</li>
+          <li><b>視覺與動態</b>：活動頁長圖、Banner、社群圖文、動態 UI、SVGA 動畫、影片剪輯</li>
+          <li><b>設計工具</b>：Figma、Adobe XD、Photoshop、Illustrator、After Effects</li>
+          <li><b>前端</b>：HTML、CSS、Bootstrap、JavaScript、React、Next.js</li>
+        </ul>
+      </div>
+
+      <div class="rs-sec">
+        <h2>工作經歷</h2>
+        <div>
+          <div class="rs-job">
+            <h3>立翊資訊有限公司｜資深設計師</h3>
+            <p class="mono">2022/12 – 2026/11 · 台中 · 電腦軟體服務業</p>
+            <ul>
+              <li>負責賽事直播產品的網站與 App 介面，以 Wireframe 與 Prototype 說明架構與操作流程</li>
+              <li>繪製元件的各種狀態，讓工程師實作時有明確依據</li>
+              <li>與前後端工程師確認技術可行性，在可實作範圍內調整互動與版面</li>
+              <li>依 QA 回饋修正介面，持續改善 UI／UX 使用流程</li>
+              <li>製作直播禮物 SVGA 動畫與網站活動 Banner</li>
+            </ul>
+            <p class="rs-rel mono">相關作品：<a href="#works-ui">UI設計</a>、<a href="#works-banner">BANNER</a>、<a href="#works-social">社群圖文</a></p>
+          </div>
+          <div class="rs-job">
+            <h3>中佑資訊有限公司｜設計專員（UI／視覺設計），代理組長</h3>
+            <p class="mono">2020/7 – 2022/11 · 台中 · 網際網路相關業</p>
+            <p>參與海外數位娛樂平台的介面設計與手機版改版，在功能入口、分類列表與優惠活動頁中整理資訊與視覺層級。</p>
+            <ul>
+              <li>整理平台元件規範與基礎互動原則，作為設計與工程的溝通依據，維持 UI 一致性</li>
+              <li>設計網站活動 Banner，並剪輯影片素材</li>
+              <li>代理組長職務，協助帶領 5 人團隊，並負責對內外的跨部門協調</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="rs-sec">
+        <h2>進修與學歷</h2>
+        <ul class="rs-edu">
+          <li><b>iSpan 資展國際</b>，前端工程師就業養成班，2024/5 – 2024/10<br><span class="rs-rel mono">課程作品：<a href="#desktop-1">&amp;&amp;Cafe 咖啡網站</a></span></li>
+          <li><b>弘光科技大學</b>，文化設計與行銷系 學士，2015/9 – 2019/6</li>
+        </ul>
+      </div>
+
+      <div class="rs-sec rs-works">
+        <h2>作品分類</h2>
+        <p class="rs-rel mono"><a href="#works">電腦網頁</a>、<a href="#works-video">短影音</a>、<a href="#works-banner">BANNER</a>、<a href="#works-social">社群圖文</a>、<a href="#works-graphic">平面設計</a>、<a href="#works-ui">UI設計</a></p>
+      </div>
+    </section>
+  </div>
+
+  <!-- 第三層：預覽（手機框 / 瀏覽器視窗 / 短影音播放器） -->
+  <div id="v-view" hidden data-mode="mobile">
+    <section class="wrap">
+      <div class="view-top">
+        <a class="back" id="back" href="#works">回到作品</a>
+        <button class="fs-btn" id="fs-btn" type="button" hidden>全屏瀏覽</button>
+      </div>
+      <div class="phone-layout">
+        <div class="phone-col" id="phone-col">
+          <div class="phone-fit" id="fit">
+            <div class="phone" id="phone">
+              <div class="notch" aria-hidden="true"></div>
+              <div class="bar" aria-hidden="true"><span>9:41</span><span class="bar-r"><i></i><i></i><i></i><b></b></span></div>
+              <div class="screen" id="screen" tabindex="0"></div>
+              <div class="home-ind" aria-hidden="true"></div>
+            </div>
+            <div class="browser" id="browser" hidden>
+              <div class="chrome" aria-hidden="true"><span class="lights"><i></i><i></i><i></i></span><span class="url" id="b-url"></span></div>
+              <div class="viewport" id="viewport" tabindex="0" aria-label="電腦版網頁預覽，可上下捲動"></div>
+            </div>
+          </div>
+          <div class="bn-box" id="bn-box" hidden></div>
+          <p class="mono" id="hint"></p>
+        </div>
+        <div class="p-info">
+          <h2 id="p-title" tabindex="-1"></h2>
+          <span class="mono" id="p-tag" hidden style="display:none"></span>
+          <p id="p-desc"></p>
+          <dl id="p-dl"></dl>
+          <div class="pager">
+            <a id="p-prev" href="#phone-1">上一件</a>
+            <a id="p-next" href="#phone-2">下一件</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
 </main>
 
 <footer class="wrap mono">
-  <span>© 2026 你的名字</span>
-  <span>以 HTML / CSS 手工製作</span>
+  <span>© 2026 YUWEN-HUNG</span>
 </footer>
 
+<!-- 全屏瀏覽（電腦網頁）：打開時蓋滿整個視窗，內容不縮放 -->
+<div class="fs" id="fs" role="dialog" aria-modal="true" aria-label="全屏瀏覽" hidden>
+  <div class="fs-body" id="fs-body"></div>
+  <button class="fs-exit" id="fs-exit" type="button">退出全屏 <small>Esc</small></button>
+</div>
+
+
+
 <script>
+/* ===== 作品資料：改這裡就好 =====
+   四種作品各一個陣列：mobile（手機網頁）、desktop（電腦網頁）、video（短影音）、banner（BANNER 長圖，imgs 放圖片路徑與尺寸，img 是封面）。
+   共用欄位：title / tag / year / role / time / spec / result / desc / img（預覽圖路徑，可留空）/ src（真實內容，可留空）
+   mobile 另有 bar（手機狀態列文字顏色）；desktop 另有 url（網址列顯示文字）；
+   video 另有 duration（秒）與範例動畫用的 scene / poster，填了 src（影片檔路徑）就會改用真實影片。 */
+var WORKS={
+  mobile:[],
+  desktop:[
+    {title:'&&Cafe 咖啡網站',tag:'電商網站',year:'2026',role:'',time:'',spec:'電腦版，寬 1440px 設計稿',
+     result:'',
+     desc:'精品咖啡豆的購物網站，包含品牌首頁、商品列表（分類、搜尋、價格與產地等篩選、排序、分頁）、商品詳情、購物車與結帳、會員登入／註冊／個人檔案、門市查詢與預約，以及商品與訂單管理後台。這是靜態示範版，沒有連到伺服器或資料庫：商品資料取自原專案，購物車、會員與新下的訂單都只存在你的瀏覽器裡。可以用示範帳號 demo@example.com／demo1234 登入；後台入口在畫面左下角。',
+     url:'cafe.example.com',img:'sites/cafe/cover.jpg',src:'sites/cafe/index.html'},
+    {title:'&&Cafe 咖啡網站・商品後台',tag:'後台系統',year:'2026',role:'',time:'',spec:'電腦版，寬 1440px 設計稿',
+     result:'',
+     desc:'&&Cafe 的商品與訂單管理後台。商品頁可分頁瀏覽 193 筆商品，並能新增、修改、刪除；訂單頁可查看與編輯訂單狀態。這是靜態示範版，沒有連到伺服器或資料庫：修改與刪除只在目前頁面生效，重新整理後會復原。',
+     url:'admin.cafe.example.com',img:'sites/cafe/cover-admin.jpg',src:'sites/cafe/index.html#/backend'}
+  ],
+  video:[
+    {title:'雷神之錘 II ｜ 12月29日',tag:'短影音',year:'2026',role:'',time:'',spec:'9:16 直式，0:13',
+     result:'',
+     desc:'',
+     duration:12.77,img:'videos/v1229-poster.jpg',src:'videos/v1229.mp4'},
+    {title:'聖誕特別企劃 ｜ 12月18日',tag:'短影音',year:'2026',role:'',time:'',spec:'9:16 直式，0:17',
+     result:'',
+     desc:'',
+     duration:17.37,img:'videos/v1218-poster.jpg',src:'videos/v1218.mp4'},
+    {title:'動態賀圖 ｜ 12月18日',tag:'短影音',year:'2026',role:'',time:'',spec:'9:16 直式，0:10',
+     result:'',
+     desc:'',
+     duration:10.08,img:'videos/v1218b-poster.jpg',src:'videos/v1218b.mp4'},
+    {title:'動態賀圖 ｜ 12月16日',tag:'短影音',year:'2026',role:'',time:'',spec:'9:16 直式，0:08',
+     result:'',
+     desc:'',
+     duration:8.47,img:'videos/v1216-poster.jpg',src:'videos/v1216.mp4'},
+    {title:'金虎爺 ｜ 12月12日',tag:'短影音',year:'2026',role:'',time:'',spec:'9:16 直式，0:13',
+     result:'',
+     desc:'',
+     duration:12.54,img:'videos/v1212-poster.jpg',src:'videos/v1212.mp4'},
+    {title:'虎小妹 聖誕篇 ｜ 12月4日',tag:'短影音',year:'2026',role:'',time:'',spec:'9:16 直式，0:17',
+     result:'',
+     desc:'',
+     duration:17.32,img:'videos/v1204-poster.jpg',src:'videos/v1204.mp4'},
+    {title:'摸一下！？',tag:'短影音',year:'2026',role:'',time:'',spec:'9:16 直式，0:14',
+     result:'',
+     desc:'',
+     duration:14.44,img:'videos/video1-poster.jpg',src:'videos/video1.mp4'}
+  ],
+  banner:[
+    {title:'元旦狂歡盛典 · 迎新鴻運豪禮',tag:'活動 BANNER',year:'2027',role:'',time:'',spec:'長圖 · 共 2 張',
+     result:'',
+     desc:'活動一「開年雙福匯」、活動二「新春四重奏」。',
+     imgs:[{src:'banners/b01-1.jpg',w:1100,h:1883},{src:'banners/b01-2.jpg',w:1100,h:2076}],img:'banners/b01-cover.jpg',src:''},
+    {title:'2026 辭舊迎新 · 2027 巔峰回饋',tag:'活動 BANNER',year:'2027',role:'',time:'',spec:'長圖 · 共 1 張',
+     result:'',
+     desc:'「歲啟新章獻禮」跨年活動頁。',
+     imgs:[{src:'banners/b02-1.jpg',w:1100,h:2724}],img:'banners/b02-cover.jpg',src:''},
+    {title:'歲末月初狂歡 · 暖冬限時鉅惠',tag:'活動 BANNER',year:'2026',role:'',time:'',spec:'長圖 · 共 2 張',
+     result:'',
+     desc:'活動一「每日暢贏禮」、活動二「週期進階禮」（同一張長圖），以及活動三「暖冬終極禮」。',
+     imgs:[{src:'banners/b04-1.jpg',w:1100,h:2930},{src:'banners/b04-2.jpg',w:1100,h:2954}],img:'banners/b04-cover.jpg',src:''},
+    {title:'暖冬狂歡季 · 場館三重禮',tag:'活動 BANNER',year:'2026',role:'',time:'',spec:'長圖 · 共 2 張',
+     result:'',
+     desc:'活動一「場館步步高」、活動二「週期節節升」。',
+     imgs:[{src:'banners/b05-1.jpg',w:1100,h:2597},{src:'banners/b05-2.jpg',w:1100,h:2811}],img:'banners/b05-cover.jpg',src:''},
+    {title:'雙11暖心回饋 · 浪漫紅包雨',tag:'活動 BANNER',year:'2026',role:'',time:'',spec:'長圖 · 共 1 張',
+     result:'',
+     desc:'「浪漫紅包雨」節日活動頁。',
+     imgs:[{src:'banners/b06-1.jpg',w:1100,h:3093}],img:'banners/b06-cover.jpg',src:''},
+    {title:'金秋送暖 · 暢玩真人',tag:'活動 BANNER',year:'2026',role:'',time:'',spec:'長圖 · 共 2 張',
+     result:'',
+     desc:'活動一「每日尊享」、活動二「全勤加碼」。',
+     imgs:[{src:'banners/b08-1.jpg',w:1100,h:2400},{src:'banners/b08-2.jpg',w:1100,h:2523}],img:'banners/b08-cover.jpg',src:''},
+    {title:'雙節同慶 · 喜迎盛典',tag:'活動 BANNER',year:'2026',role:'',time:'',spec:'長圖 · 共 2 張',
+     result:'',
+     desc:'活動一「雙節送喜 收集有禮」、活動二「雙節同慶 豪禮加碼」。',
+     imgs:[{src:'banners/b09-1.jpg',w:1100,h:2215},{src:'banners/b09-2.jpg',w:1100,h:2131}],img:'banners/b09-cover.jpg',src:''},
+    {title:'歐戰盛宴 · 烽煙再起',tag:'活動 BANNER',year:'2026',role:'',time:'',spec:'長圖 · 共 2 張',
+     result:'',
+     desc:'活動一「每日迎戰禮」、活動二「周周大滿貫」。',
+     imgs:[{src:'banners/b10-1.jpg',w:1100,h:2873},{src:'banners/b10-2.jpg',w:1100,h:2567}],img:'banners/b10-cover.jpg',src:''},
+    {title:'金秋闖關 · 禮上加禮',tag:'活動 BANNER',year:'2026',role:'',time:'',spec:'長圖 · 共 2 張',
+     result:'',
+     desc:'活動一「闖關送金 投注包賠」、活動二「連闖多關 禮上加禮」。',
+     imgs:[{src:'banners/b11-1.jpg',w:1100,h:3268},{src:'banners/b11-2.jpg',w:1100,h:3405}],img:'banners/b11-cover.jpg',before:{src:'before/before-02-vip.jpg',w:611,h:1280},src:''},
+    {title:'八月金秋開門紅 · 金箱秘寶總動員',tag:'活動 BANNER',year:'2026',role:'',time:'',spec:'長圖 · 共 2 張',
+     result:'',
+     desc:'活動一「日投送好禮 神匙助尋寶」、活動二「存款贈寶箱 開箱贏豪禮」。',
+     imgs:[{src:'banners/b12-1.jpg',w:1080,h:2556},{src:'banners/b12-2.jpg',w:1080,h:2630}],img:'banners/b12-cover.jpg',src:''},
+    {title:'五大聯賽啟航 · 綠茵群雄逐鹿',tag:'活動 BANNER',year:'2026',role:'',time:'',spec:'長圖 · 共 2 張',
+     result:'',
+     desc:'活動一「天天享驚喜 綠茵成雙禮」、活動二「週週有保障 贏輸皆有賞」。',
+     imgs:[{src:'banners/b13-1.jpg',w:1100,h:2793},{src:'banners/b13-2.jpg',w:1100,h:2705}],img:'banners/b13-cover.jpg',before:{src:'before/before-06-winstreak.jpg',w:905,h:1280},src:''},
+    {title:'月末狂歡 · 三重鉅惠',tag:'活動 BANNER',year:'2025',role:'',time:'',spec:'長圖 · 共 1 張',
+     result:'',
+     desc:'活動三「滿簽嘉獎」，依每日有效投注額與週期滿簽發放彩金。',
+     imgs:[{src:'banners/b15-1.jpg',w:1080,h:2229}],img:'banners/b15-cover.jpg',before:{src:'before/before-03-newbie.jpg',w:905,h:1280},src:''},
+    {title:'亞洲聯賽 · 群雄逐鹿',tag:'活動 BANNER',year:'2025',role:'',time:'',spec:'長圖 · 共 1 張',
+     result:'',
+     desc:'「三大聯賽 流水獎勵」與「每日投注 早盤返還」兩項活動。',
+     imgs:[{src:'banners/b16-1.jpg',w:1080,h:3058}],img:'banners/b16-cover.jpg',src:''},
+    {title:'綠茵烽火連電競 · 雙賽狂歡戰巔峰',tag:'活動 BANNER',year:'2026',role:'',time:'',spec:'活動頁 · 共 2 張',
+     result:'',
+     desc:'以 LPL 與英雄聯盟 MSI 賽事為主題的活動長圖，深藍金屬質感搭配龍與獎盃視覺，分為投注享嘉獎、贏虧皆有禮與階段贈驚喜三個活動。',
+     imgs:[{src:'banners/b23-1.jpg',w:1080,h:2977},{src:'banners/b23-2.jpg',w:1080,h:3011}],img:'banners/b23-cover.jpg',before:{src:'before/before-01-rebate.jpg',w:672,h:1280},src:''},
+    {title:'賽段闖關 · 綠茵戰神',tag:'活動 BANNER',year:'2026',role:'',time:'',spec:'活動頁 · 共 2 張',
+     result:'',
+     desc:'世界盃賽段闖關活動長圖，以藍色球場、足球與獎盃為主視覺，分為「賽段闖關」與「全能玩家」兩個活動。',
+     imgs:[{src:'banners/b24-1.jpg',w:1080,h:1972},{src:'banners/b24-2.jpg',w:1080,h:2100}],img:'banners/b24-cover.jpg',src:''},
+    {title:'哨響前奏曲 · 助力世界盃',tag:'活動 BANNER',year:'2026',role:'',time:'',spec:'活動頁 · 共 2 張',
+     result:'',
+     desc:'世界盃開幕前夕的活動長圖，以綠色球場、球員與獎盃為主視覺，分為「每日全勤賞」與「開幕嘉獎禮」兩個活動。',
+     imgs:[{src:'banners/b25-1.jpg',w:1080,h:2600},{src:'banners/b25-2.jpg',w:1080,h:2296}],img:'banners/b25-cover.jpg',src:''},
+    {title:'五月收官戰 · 月末狂歡周',tag:'活動 BANNER',year:'2026',role:'',time:'',spec:'活動頁 · 共 2 張',
+     result:'',
+     desc:'夏日海灘主題的月末活動長圖，分為「存投雙重賞」與「連簽滿貫禮」兩個活動。',
+     imgs:[{src:'banners/b26-1.jpg',w:1039,h:2678},{src:'banners/b26-2.jpg',w:1039,h:2898}],img:'banners/b26-cover.jpg',src:''},
+    {title:'場館競技周 · 悅享高額返',tag:'活動 BANNER',year:'2026',role:'',time:'',spec:'活動頁 · 共 2 張',
+     result:'',
+     desc:'以電子、棋牌、彩票場館為主題的活動長圖，古風庭院搭配財神角色，分為「跨館嘉年華」與「終極加贈禮」兩個活動。',
+     imgs:[{src:'banners/b27-1.jpg',w:1080,h:2804},{src:'banners/b27-2.jpg',w:1080,h:2877}],img:'banners/b27-cover.jpg',src:''},
+    {title:'初夏狂歡周 · 簽到贏好禮',tag:'活動 BANNER',year:'2026',role:'',time:'',spec:'活動頁 · 共 1 張',
+     result:'',
+     desc:'初夏海灘主題的簽到活動長圖，以椰林、海水與熱氣球營造清涼感，搭配每週簽到獎勵表。',
+     imgs:[{src:'banners/b28-1.jpg',w:1080,h:2183}],img:'banners/b28-cover.jpg',src:''},
+    {title:'五一勞動節盛典 · 立夏開門紅鉅惠',tag:'活動 BANNER',year:'2026',role:'',time:'',spec:'活動頁 · 共 2 張',
+     result:'',
+     desc:'五一勞動節主題活動長圖，紅色主視覺搭配各行業人物插畫，分為「存投驚喜」與「簽到加碼」兩個活動。',
+     imgs:[{src:'banners/b29-1.jpg',w:1080,h:2867},{src:'banners/b29-2.jpg',w:1080,h:2687}],img:'banners/b29-cover.jpg',src:''},
+    {title:'好友推薦 · 邀請好友 人脈即錢脈',tag:'活動 BANNER',year:'2026',role:'',time:'',spec:'活動頁 · 共 1 張',
+     result:'',
+     desc:'好友推薦活動長圖，以藍色科技城市與金幣禮盒為主視覺，整理邀請獎勵、活動內容與活動規則。',
+     imgs:[{src:'banners/b30-1.jpg',w:1080,h:2896}],img:'banners/b30-cover.jpg',src:''},
+    {title:'電子棋牌嘉年華 · 場館鉅惠大滿貫',tag:'活動 BANNER',year:'2026',role:'',time:'',spec:'活動頁 · 共 2 張',
+     result:'',
+     desc:'電子棋牌主題的活動長圖，藍紫色調搭配卡通角色，分為「每日驚喜」與「雙重保障」兩個活動。',
+     imgs:[{src:'banners/b31-1.jpg',w:1080,h:3000},{src:'banners/b31-2.jpg',w:1080,h:2544}],img:'banners/b31-cover.jpg',src:''},
+    {title:'彩票狂歡周 · 巔峰連環賞',tag:'活動 BANNER',year:'2026',role:'',time:'',spec:'活動頁 · 共 2 張',
+     result:'',
+     desc:'彩票主題的活動長圖，以香檳金與銀灰色調呈現，分為「流水躍遷」與「雙重加碼」兩個活動。',
+     imgs:[{src:'banners/b32-1.jpg',w:1080,h:2565},{src:'banners/b32-2.jpg',w:1080,h:2561}],img:'banners/b32-cover.jpg',src:''},
+    {title:'月滿元宵鬧花燈 · 集券翻倍贏豪禮',tag:'活動 BANNER',year:'2026',role:'',time:'',spec:'活動頁 · 共 3 張',
+     result:'',
+     desc:'元宵節主題活動長圖，紅色喜慶背景搭配湯圓角色與花燈，分為「投注寶券」「存款金券」「藏金寶閣」三個活動。',
+     imgs:[{src:'banners/b37-1.jpg',w:500,h:1280},{src:'banners/b37-2.jpg',w:568,h:1280},{src:'banners/b37-3.jpg',w:488,h:1280}],img:'banners/b37-cover.jpg',src:''},
+    {title:'躍馬迎春 · 真人巔峰挑戰賽',tag:'活動 BANNER',year:'2026',role:'',time:'',spec:'活動頁 · 共 2 張',
+     result:'',
+     desc:'真人場館主題活動長圖，紅色主視覺搭配金馬、皇冠與輪盤元素，分為「每日投注躍進禮」與「週期簽到豪賞禮」兩個活動。',
+     imgs:[{src:'banners/b38-1.jpg',w:1080,h:2963},{src:'banners/b38-2.jpg',w:1080,h:2430}],img:'banners/b38-cover.jpg',src:''},
+    {title:'驍騰策鞭奪錦標 · 彩票巔峰連環賞',tag:'活動 BANNER',year:'2026',role:'',time:'',spec:'活動頁 · 共 2 張',
+     result:'',
+     desc:'彩票主題活動長圖，珠光銀白色調搭配金馬雕塑與抽獎機，分為「流水躍遷」與「雙重加碼」兩個活動。',
+     imgs:[{src:'banners/b39-1.jpg',w:1080,h:2633},{src:'banners/b39-2.jpg',w:1080,h:2561}],img:'banners/b39-cover.jpg',src:''},
+    {title:'金馬報喜開門紅 · 歲末月初雙重禮',tag:'活動 BANNER',year:'2026',role:'',time:'',spec:'活動頁 · 共 2 張',
+     result:'',
+     desc:'馬年開春主題活動長圖，紅色喜慶背景搭配兩隻馬年吉祥物，分為「每日存投 雙重豪禮」與「三日達標 額外嘉獎」兩個活動。',
+     imgs:[{src:'banners/b40-1.jpg',w:1080,h:2523},{src:'banners/b40-2.jpg',w:1080,h:2973}],img:'banners/b40-cover.jpg',before:{src:'before/before-05-reload.jpg',w:905,h:1280},src:''},
+    {title:'雙旦嗨翻天 · 月末狂歡季',tag:'活動 BANNER',year:'2025',role:'',time:'',spec:'活動頁 · 共 2 張',
+     result:'',
+     desc:'聖誕與元旦主題活動長圖，深紅背景搭配聖誕樹與禮物，分為「每日流水嘉獎」與「存款額外加贈」兩個活動。',
+     imgs:[{src:'banners/b41-1.jpg',w:1080,h:2890},{src:'banners/b41-2.jpg',w:1080,h:2644}],img:'banners/b41-cover.jpg',src:''},
+    {title:'電競世界杯 · 競逐榮耀之路',tag:'活動 BANNER',year:'2025',role:'',time:'',spec:'活動頁 · 共 3 張',
+     result:'',
+     desc:'電競世界杯賽事活動長圖，淺紫色調搭配遊戲角色與金色 8888 字樣，分為「每日嘉獎」「周享好禮」「額外返獎」三個活動。',
+     imgs:[{src:'banners/b42-1.jpg',w:1080,h:2180},{src:'banners/b42-2.jpg',w:1080,h:2588},{src:'banners/b42-3.jpg',w:1080,h:2180}],img:'banners/b42-cover.jpg',before:{src:'before/before-04-deposit.jpg',w:672,h:1280},src:''},
+    {title:'傳奇國際 · 實力打造全網第一品牌',tag:'活動 BANNER',year:'',role:'',time:'',spec:'海報 · 共 1 張',
+     result:'',
+     desc:'代理方案說明長圖，橙色卡片式排版整理多組合營與代理獎勵表格，頂部搭配金龍與品牌標題。',
+     imgs:[{src:'banners/b43-1.jpg',w:1080,h:1520}],img:'banners/b43-cover.jpg',src:''},
+    {title:'激戰世俱杯 · 浴血奮戰瓜分十億',tag:'活動 BANNER',year:'2025',role:'',time:'',spec:'橫幅 · 共 1 張',
+     result:'',
+     desc:'「決勝嘉獎」、「暢玩嘉獎」與「額外返獎」三項世俱杯賽事活動。',
+     imgs:[{src:'banners/b14-1.jpg',w:1600,h:996}],img:'banners/b14-cover.jpg',src:''},
+    {title:'新春紅包雨 · 年年好運來',tag:'活動 BANNER',year:'2025',role:'',time:'',spec:'橫幅 · 共 1 張',
+     result:'',
+     desc:'指定日期與時段派發紅包雨，會員登入即可領取。',
+     imgs:[{src:'banners/b17-1.jpg',w:1600,h:900}],img:'banners/b17-cover.jpg',src:''},
+    {title:'福運百分百 · 轉盤享好運',tag:'活動 BANNER',year:'2025',role:'',time:'',spec:'橫幅 · 共 1 張',
+     result:'',
+     desc:'「福運百分百轉盤」，每日最多三次抽獎機會，百分百中獎。',
+     imgs:[{src:'banners/b18-1.jpg',w:1600,h:963}],img:'banners/b18-cover.jpg',src:''},
+    {title:'臘月存送狂歡 · 福利天天領',tag:'活動 BANNER',year:'2024',role:'',time:'',spec:'活動頁 · 共 1 張',
+     result:'',
+     desc:'活動一「每日嘉獎」、活動二「周周加碼」，並附每週額外獎勵。',
+     imgs:[{src:'banners/b19-1.jpg',w:1600,h:1630}],img:'banners/b19-cover.jpg',src:''},
+    {title:'超級福利局',tag:'活動 BANNER',year:'',role:'',time:'',spec:'橫幅 · 共 1 張',
+     result:'',
+     desc:'「超級福利局」活動橫幅，以紫色霓虹城市為背景，搭配擴音器、禮盒與鑽石，傳達福利活動訊息。',
+     imgs:[{src:'banners/b20-1.jpg',w:750,h:350}],img:'banners/b20-cover.jpg',src:''},
+    {title:'獎池淘金王 · 財富稱霸',tag:'活動 BANNER',year:'',role:'',time:'',spec:'橫幅 · 共 1 張',
+     result:'',
+     desc:'「獎池淘金王」活動橫幅，以黑金立體標題搭配獨角獸雕塑、禮盒與金幣，主打財富稱霸的氣勢。',
+     imgs:[{src:'banners/b21-1.jpg',w:750,h:350}],img:'banners/b21-cover.jpg',src:''},
+    {title:'麻將彩票 · 限時返利',tag:'活動 BANNER',year:'',role:'',time:'',spec:'橫幅 · 共 1 張',
+     result:'',
+     desc:'「麻將彩票限時返利」活動橫幅，標題以深色立體字呈現，搭配麻將、彩球與金幣，並以紅字強調返利比例。',
+     imgs:[{src:'banners/b22-1.jpg',w:750,h:350}],img:'banners/b22-cover.jpg',src:''},
+    {title:'巳年長虹 · 步步高升',tag:'活動 BANNER',year:'2025',role:'',time:'',spec:'活動頁 · 共 1 張',
+     result:'',
+     desc:'蛇年新春活動橫幅，紅色主視覺搭配舞獅造型的蛇年角色，分為「蛇年新禧」與「金玉滿堂」兩個活動。',
+     imgs:[{src:'banners/b33-1.jpg',w:1600,h:1338}],img:'banners/b33-cover.jpg',src:''},
+    {title:'電子棋牌樂享 · 激情豪禮放送',tag:'活動 BANNER',year:'2025',role:'',time:'',spec:'橫幅 · 共 1 張',
+     result:'',
+     desc:'電子棋牌活動橫幅，以黑金質感標題搭配撲克、骰子與金幣元素。',
+     imgs:[{src:'banners/b34-1.jpg',w:1052,h:378}],img:'banners/b34-cover.jpg',src:''},
+    {title:'跨年紅包雨 · 登陸即可享',tag:'活動 BANNER',year:'2025',role:'',time:'',spec:'活動頁 · 共 1 張',
+     result:'',
+     desc:'元旦紅包雨活動頁，紅金色調搭配蛇年角色與紅包元素，說明派發日期與時段。',
+     imgs:[{src:'banners/b35-1.jpg',w:1600,h:900}],img:'banners/b35-cover.jpg',src:''},
+    {title:'元旦暢遊 · 跨年狂歡',tag:'活動 BANNER',year:'2025',role:'',time:'',spec:'活動頁 · 共 1 張',
+     result:'',
+     desc:'元旦活動頁，紅色主視覺搭配舞獅造型角色與煙火，分為「投注有禮」與「里程嘉獎」兩個活動。',
+     imgs:[{src:'banners/b36-1.jpg',w:1600,h:854}],img:'banners/b36-cover.jpg',src:''}
+  ],
+  social:[
+    {title:'雅詩蘭黛 · 1111 限定',tag:'社群圖文',year:'',role:'',time:'',spec:'社群圖文 · 800 × 800',
+     result:'',
+     desc:'雙十一檔期廣告圖，主打保濕修護雙效組合，標題與折扣數字並列，底部以紅色按鈕收尾。',
+     imgs:[{src:'social/s07-1.jpg',w:800,h:800}],img:'social/s07-cover.jpg',src:''},
+    {title:'日本叮叮 防敏蚊怕水',tag:'社群圖文',year:'',role:'',time:'',spec:'社群圖文 · 800 × 800',
+     result:'',
+     desc:'防蚊商品廣告圖，藍色漸層底配大標題，「防敏」二字以黃色強調，底部標示限定與優惠。',
+     imgs:[{src:'social/s08-1.jpg',w:800,h:800}],img:'social/s08-cover.jpg',src:''},
+    {title:'8891 中古車 · 社群廣告',tag:'社群圖文',year:'',role:'',time:'',spec:'社群圖文 · 共 4 張',
+     result:'',
+     desc:'四張方形廣告圖：安心買車三要件、高價收購、超規滿配盡想自由，以及 F80 M3 試乘預約。',
+     imgs:[{src:'social/s09-1.jpg',w:800,h:800},{src:'social/s09-2.jpg',w:800,h:800},{src:'social/s09-3.jpg',w:800,h:800},{src:'social/s09-4.jpg',w:800,h:800}],img:'social/s09-cover.jpg',src:''},
+    {title:'BMW M3 · 社群廣告',tag:'社群圖文',year:'',role:'',time:'',spec:'社群圖文 · 共 4 張',
+     result:'',
+     desc:'四張直式廣告圖，從品牌形象、車款展示到 9.9 成新優惠與新車到貨，各用不同的版面與色調呈現。',
+     imgs:[{src:'social/s10-1.jpg',w:800,h:1106},{src:'social/s10-2.jpg',w:800,h:1106},{src:'social/s10-3.jpg',w:800,h:1106},{src:'social/s10-4.jpg',w:800,h:1106}],img:'social/s10-cover.jpg',src:''},
+    {title:'中國超級足球聯賽 · 第 18 輪',tag:'社群圖文',year:'2026',role:'',time:'',spec:'社群圖文 · 1080 × 1584',
+     result:'',
+     desc:'09/12 賽事預告：天津津門虎 vs 遼寧鐵人、武漢三鎮 vs 河南隊。',
+     imgs:[{src:'social/s01-1.jpg',w:1080,h:1584}],img:'social/s01-cover.jpg',src:''},
+    {title:'西班牙足球甲級聯賽 · 賽事預告',tag:'社群圖文',year:'2026',role:'',time:'',spec:'社群圖文 · 1080 × 1736',
+     result:'',
+     desc:'09/19–09/21 賽程：含塞維利亞 vs 巴塞隆納、馬德里競技 vs 皇家馬德里。',
+     imgs:[{src:'social/s02-1.jpg',w:1080,h:1736}],img:'social/s02-cover.jpg',src:''},
+    {title:'法國足球甲級聯賽 · 賽事預告',tag:'社群圖文',year:'2026',role:'',time:'',spec:'社群圖文 · 1080 × 1772',
+     result:'',
+     desc:'09/19–09/21 賽程：含馬賽 vs 巴黎聖日耳曼。',
+     imgs:[{src:'social/s03-1.jpg',w:1080,h:1772}],img:'social/s03-cover.jpg',src:''},
+    {title:'日本 J 聯賽 · 賽事預告',tag:'社群圖文',year:'2026',role:'',time:'',spec:'社群圖文 · 1080 × 1919',
+     result:'',
+     desc:'09/05–09/06 賽程：福岡黃蜂 vs 水戶蜀葵、鹿島鹿角 vs 浦和紅鑽等 10 場。',
+     imgs:[{src:'social/s04-1.jpg',w:1080,h:1919}],img:'social/s04-cover.jpg',src:''},
+    {title:'意大利足球甲級聯賽 · 賽事預告',tag:'社群圖文',year:'2026',role:'',time:'',spec:'社群圖文 · 1080 × 2039',
+     result:'',
+     desc:'09/19–09/21 賽程：含羅馬 vs 國際米蘭、尤文圖斯 vs 亞特蘭大、AC 米蘭 vs 萊切。',
+     imgs:[{src:'social/s05-1.jpg',w:1080,h:2039}],img:'social/s05-cover.jpg',src:''},
+    {title:'英格蘭超級聯賽 · 賽事預告',tag:'社群圖文',year:'2026',role:'',time:'',spec:'社群圖文 · 1080 × 1943',
+     result:'',
+     desc:'09/19–09/20 賽程：含布萊頓 vs 阿森納、伯恩茅斯 vs 利物浦、曼城 vs 桑德蘭。',
+     imgs:[{src:'social/s06-1.jpg',w:1080,h:1943}],img:'social/s06-cover.jpg',src:''}
+  ],
+  graphic:[
+    {title:'GD-SOLO 產品型錄設計',tag:'平面設計',year:'',role:'',time:'',spec:'平面設計 · 共 8 張',
+     result:'',
+     desc:'型錄封面、內頁跨頁與封底的版面設計，以黑、紅、白為主色，搭配立體樣機呈現。',
+     imgs:[{src:'graphic/gd-1.jpg',w:1400,h:817},{src:'graphic/gd-2.jpg',w:1400,h:817},{src:'graphic/gd-3.jpg',w:1400,h:817},{src:'graphic/gd-4.jpg',w:1400,h:817},{src:'graphic/gd-5.jpg',w:1400,h:817},{src:'graphic/gd-6.jpg',w:1400,h:817},{src:'graphic/gd-7.jpg',w:1400,h:817},{src:'graphic/gd-8.jpg',w:1400,h:817}],img:'graphic/gd-cover.jpg',src:''},
+    {title:'亞太淨水 YATAI 名片設計',tag:'平面設計',year:'',role:'',time:'',spec:'平面設計 · 共 3 張',
+     result:'',
+     desc:'亞太淨水企業有限公司名片，含藍色漸層與白底兩種版本，正反面資訊分區編排。',
+     imgs:[{src:'graphic/yatai-1.jpg',w:1400,h:729},{src:'graphic/yatai-2.jpg',w:1400,h:1932},{src:'graphic/yatai-3.jpg',w:1400,h:1933}],img:'graphic/yatai-cover.jpg',src:''},
+    {title:'SWEETCOM 名片設計',tag:'平面設計',year:'',role:'',time:'',spec:'平面設計 · 共 2 張',
+     result:'',
+     desc:'白底搭配藍灰色塊的名片設計，資訊以斜向排版呈現，附樣機展示。',
+     imgs:[{src:'graphic/sweetcom-1.jpg',w:1400,h:1050},{src:'graphic/sweetcom-2.jpg',w:1400,h:1050}],img:'graphic/sweetcom-cover.jpg',src:''},
+     {title:'大阪旅遊書籍設計',tag:'平面設計',year:'',role:'',time:'',spec:'平面設計 · 共 2 張',
+      result:'',
+      desc:'大阪四天三夜旅遊書的封面與內頁版面，以大量留白搭配街景攝影，標題直排與橫排並用，附書籍樣機。',
+      imgs:[{src:'graphic/osaka-1.jpg',w:1600,h:1071},{src:'graphic/osaka-2.jpg',w:1600,h:1120}],img:'graphic/osaka-cover.jpg',src:''},
+     {title:'神來一鍋 名片設計',tag:'平面設計',year:'',role:'',time:'',spec:'平面設計 · 共 3 張',
+      result:'',
+      desc:'以毛筆字標誌為主視覺的名片，白色與淺灰兩款，一款只放標誌，一款放聯絡資訊，附三組樣機。',
+      imgs:[{src:'graphic/shenlai-card-1.jpg',w:800,h:583},{src:'graphic/shenlai-card-2.jpg',w:800,h:583},{src:'graphic/shenlai-card-3.jpg',w:800,h:546}],img:'graphic/shenlai-card-cover.jpg',src:''},
+     {title:'DEVIL STEAK 包裝設計',tag:'平面設計',year:'',role:'',time:'',spec:'平面設計 · 共 2 張',
+      result:'',
+      desc:'牛排品牌的包裝設計，黑、白、紅三款夾鏈袋與牛皮紙盒，以紅白標誌與粗體字呈現。',
+      imgs:[{src:'graphic/devil-1.jpg',w:800,h:537},{src:'graphic/devil-2.jpg',w:800,h:589}],img:'graphic/devil-cover.jpg',src:''},
+     {title:'神來一鍋 菜單設計（白色版）',tag:'平面設計',year:'',role:'',time:'',spec:'平面設計 · 共 3 張',
+      result:'',
+      desc:'對折式菜單，業主選定的版本。外側為封面與加價單點，內頁依選鍋、選湯、選肉類海鮮的順序編排。',
+      imgs:[{src:'graphic/menu-white-mockup.jpg',w:2200,h:1500},{src:'graphic/menu-white-open.jpg',w:2200,h:1500},{src:'graphic/menu-white-flat.jpg',w:2400,h:1566}],img:'graphic/menu-white-cover.jpg',src:''},
+     {title:'神來一鍋 菜單設計（深色版）',tag:'平面設計',year:'',role:'',time:'',spec:'平面設計 · 共 3 張',
+      result:'',
+      desc:'對折式菜單，深藍底色搭配食材攝影。外側為封面與加價單點，內頁依選鍋、選湯、選肉類海鮮的點餐流程編排。',
+      imgs:[{src:'graphic/menu-dark-mockup.jpg',w:2200,h:1500},{src:'graphic/menu-dark-open.jpg',w:2200,h:1500},{src:'graphic/menu-dark-flat.jpg',w:2400,h:1630}],img:'graphic/menu-dark-cover.jpg',src:''},
+     {title:'吳品儀 競選側邊招牌設計',tag:'平面設計',year:'',role:'',time:'',spec:'平面設計 · 共 2 張',
+      result:'',
+      desc:'台中市議員參選人的競選總部直式側邊招牌，桃紅底色搭配白色直排大字，下方為候選人半身照，以斜切色塊分隔。以夜間街景樣機呈現，雙面燈箱由牆面向外伸出，另附平面稿。',
+      imgs:[{src:'graphic/campaign-banner-1.jpg',w:1440,h:2580},{src:'graphic/campaign-banner-2.jpg',w:722,h:4483}],img:'graphic/campaign-banner-cover.jpg',src:''},
+     {title:'吳品儀 競選招牌設計',tag:'平面設計',year:'',role:'',time:'',spec:'平面設計 · 共 2 張',
+      result:'',
+      desc:'台中市議員參選人的橫式大型招牌，灰底搭配桃紅標題與候選人形象照，主標語為「陪你改變！」。以牆面樣機呈現，招牌附鋁框與投射燈，另附平面稿。',
+      imgs:[{src:'graphic/campaign-sign-1.jpg',w:2200,h:1467},{src:'graphic/campaign-sign-2.jpg',w:2964,h:1382}],img:'graphic/campaign-sign-cover.jpg',src:''}
+  ],
+  ui:[
+    {title:'GAMEFUN 遊戲大廳 App 介面設計',tag:'UI設計',year:'',role:'',time:'',spec:'UI設計 · 共 2 張',
+     result:'',
+     desc:'手機版遊戲大廳介面，左為線框稿，右為完稿。含 Banner、公告、遊戲搜尋、分類標籤、遊戲卡片、功能圖示列與底部選單。',
+     imgs:[{src:'ui/gamefun-1.jpg',w:780,h:3000},{src:'ui/gamefun-2.png',w:390,h:1458}],img:'ui/gamefun-cover.jpg',src:''},
+    {title:'來虎直播 App 介面設計・橘色版',tag:'UI設計',year:'',role:'',time:'',spec:'UI設計 · 共 6 張',
+     result:'',
+     desc:'來虎直播（laihu.live）賽事直播 App 介面，橘色主視覺。含首頁、賽事、個人中心與任務中心（每日簽到）等頁面，並製作節日紅包雨活動頁的手機與平板樣機。',
+     imgs:[{src:'ui/laihu-orange-1.jpg',w:1400,h:933},{src:'ui/laihu-orange-2.jpg',w:1400,h:788},{src:'ui/laihu-orange-3.jpg',w:590,h:1200},{src:'ui/laihu-orange-4.jpg',w:590,h:1200},{src:'ui/laihu-orange-5.jpg',w:590,h:1200},{src:'ui/laihu-orange-6.jpg',w:629,h:1280}],img:'ui/laihu-orange-cover.jpg',src:''},
+    {title:'來虎直播 App 介面設計・藍色版',tag:'UI設計',year:'',role:'',time:'',spec:'UI設計 · 共 3 張',
+     result:'',
+     desc:'同一套直播 App 的藍色版本，含首頁、賽事預約列表與「我的」頁面，以樣機並列展示。',
+     imgs:[{src:'ui/laihu-blue-1.jpg',w:1400,h:933},{src:'ui/laihu-blue-2.jpg',w:590,h:1200},{src:'ui/laihu-blue-3.jpg',w:591,h:1280}],img:'ui/laihu-blue-cover.jpg',src:''},
+    {title:'BIFA App 介面設計',tag:'UI設計',year:'',role:'',time:'',spec:'UI設計 · 共 4 張',
+     result:'',
+     desc:'白藍配色的 App 介面，含首頁、場館入口列表與優惠活動頁，以單機、單頁與多機樣機呈現。',
+     imgs:[{src:'ui/bifa-1.jpg',w:1400,h:933},{src:'ui/bifa-2.jpg',w:1400,h:1488},{src:'ui/bifa-3.jpg',w:809,h:1593},{src:'ui/bifa-4.jpg',w:414,h:878}],img:'ui/bifa-cover.jpg',src:''}
+  ]
+};
+
 (function(){
-  /* 作品封面：目前是程式畫的示意圖，之後換成你的真實圖片即可。 */
+  var $=function(id){return document.getElementById(id);};
+  var reduce=!!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var pad=function(n){return (n<10?'0':'')+n;};
+  function el(tag,cls,text){var e=document.createElement(tag);if(cls){e.className=cls;}if(text!==undefined){e.textContent=text;}return e;}
+  function fmt(s){s=Math.max(0,Math.floor(s||0));return Math.floor(s/60)+':'+('0'+(s%60)).slice(-2);}
+
+  var TYPES=[
+    {key:'desktop',route:'desktop',label:'電腦網頁',tabHash:'works',badge:'電腦版預覽',note:'點擊預覽圖，以電腦版瀏覽',hint:'在瀏覽器視窗裡上下滾動，就像實際瀏覽一樣；按「全屏瀏覽」可用你螢幕的真實尺寸檢視'},
+    {key:'video',route:'video',label:'短影音',tabHash:'works-video',badge:'播放短片',note:'點擊預覽圖，播放短片',hint:''},
+    {key:'banner',route:'banner',label:'BANNER',tabHash:'works-banner',badge:'瀏覽長圖',note:'點擊預覽圖，瀏覽完整的活動頁長圖',hint:''},
+    {key:'social',route:'social',label:'社群圖文',tabHash:'works-social',badge:'查看圖文',note:'點擊預覽圖，查看完整的社群圖文',hint:''},
+    {key:'graphic',route:'graphic',label:'平面設計',tabHash:'works-graphic',badge:'查看作品',note:'點擊預覽圖，查看完整的平面設計作品',hint:''},
+    {key:'ui',route:'ui',label:'UI設計',tabHash:'works-ui',badge:'查看作品',note:'點擊預覽圖，查看完整的 UI 設計作品',hint:''}
+  ];
+  function typeByRoute(r){for(var i=0;i<TYPES.length;i++){if(TYPES[i].route===r){return TYPES[i];}}return null;}
+  function typeByTab(h){for(var i=0;i<TYPES.length;i++){if(TYPES[i].tabHash===h){return TYPES[i];}}return null;}
+
+  /* ---------- 手機網頁的預覽圖（沒填 img 時用程式畫的示意圖） ---------- */
   var F='font-family="DM Mono, monospace"';
-  var covers=[
+  var drawn=[
     function(){return '<svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" role="img" aria-label="咖啡品牌示意圖"><rect width="400" height="500" fill="#1F3A2E"/><circle cx="200" cy="235" r="128" fill="#EFE6D2"/><path d="M200 104C148 190 252 280 200 366" stroke="#1F3A2E" stroke-width="18" fill="none" stroke-linecap="round"/><circle cx="64" cy="64" r="6" fill="#EFE6D2"/><circle cx="336" cy="436" r="6" fill="#EFE6D2"/><text x="32" y="462" '+F+' font-size="13" fill="#EFE6D2">KŌBŌ COFFEE / IDENTITY</text></svg>';},
     function(){
-      var bars=[70,120,95,160,130],s='';
-      for(var i=0;i<bars.length;i++){s+='<rect x="'+(146+i*26)+'" y="'+(330-bars[i])+'" width="16" height="'+bars[i]+'" rx="4" fill="'+(i===3?'#2B3BFF':'#C9CCE8')+'"/>';}
+      var bars=[70,120,95,160,130],s='',i;
+      for(i=0;i<bars.length;i++){s+='<rect x="'+(146+i*26)+'" y="'+(330-bars[i])+'" width="16" height="'+bars[i]+'" rx="4" fill="'+(i===3?'#2B3BFF':'#C9CCE8')+'"/>';}
       return '<svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" role="img" aria-label="理財 App 示意圖"><rect width="400" height="500" fill="#2B3BFF"/><rect x="112" y="64" width="176" height="372" rx="30" fill="#F3F3EF"/><rect x="136" y="96" width="70" height="10" rx="5" fill="#121413"/><rect x="136" y="118" width="128" height="30" rx="6" fill="#121413"/>'+s+'<rect x="246" y="360" width="116" height="74" rx="14" fill="#121413"/><rect x="262" y="376" width="48" height="8" rx="4" fill="#8591FF"/><rect x="262" y="396" width="82" height="8" rx="4" fill="#F3F3EF"/><rect x="262" y="412" width="60" height="8" rx="4" fill="#5B5F5C"/></svg>';
     },
     function(){
-      var b=[[48,46,250,'#121413'],[98,34,320,'#F3F3EF'],[136,58,200,'#121413'],[198,40,290,'#FFD9CF'],[242,52,230,'#F3F3EF'],[298,36,340,'#121413']],s='';
-      for(var i=0;i<b.length;i++){s+='<rect x="'+b[i][0]+'" y="'+(440-b[i][2])+'" width="'+b[i][1]+'" height="'+b[i][2]+'" fill="'+b[i][3]+'"/>';}
+      var b=[[48,46,250,'#121413'],[98,34,320,'#F3F3EF'],[136,58,200,'#121413'],[198,40,290,'#FFD9CF'],[242,52,230,'#F3F3EF'],[298,36,340,'#121413']],s='',i;
+      for(i=0;i<b.length;i++){s+='<rect x="'+b[i][0]+'" y="'+(440-b[i][2])+'" width="'+b[i][1]+'" height="'+b[i][2]+'" fill="'+b[i][3]+'"/>';}
       return '<svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" role="img" aria-label="書展示意圖"><rect width="400" height="500" fill="#FF5A36"/><circle cx="318" cy="110" r="42" fill="#F3F3EF"/>'+s+'<rect x="32" y="440" width="336" height="4" fill="#121413"/><text x="32" y="474" '+F+' font-size="13" fill="#121413">CITY BOOK FAIR / 2025</text></svg>';
     },
     function(){
-      var fills=['#1B1E22','#2B3BFF','#F3F3EF','#1B1E22','#3A3F45'],s='';
-      for(var r=0;r<6;r++){for(var c=0;c<5;c++){
-        var f=fills[(r*3+c*5+r*c)%5],rx=((r+c)%3===0)?28:6;
+      var fills=['#1B1E22','#2B3BFF','#F3F3EF','#1B1E22','#3A3F45'],s='',r,c,f,rx;
+      for(r=0;r<6;r++){for(c=0;c<5;c++){
+        f=fills[(r*3+c*5+r*c)%5];rx=((r+c)%3===0)?28:6;
         s+='<rect x="'+(34+c*66)+'" y="'+(46+r*66)+'" width="56" height="56" rx="'+rx+'" fill="'+f+'"/>';
       }}
       return '<svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" role="img" aria-label="設計系統示意圖"><rect width="400" height="500" fill="#101214"/>'+s+'<text x="34" y="470" '+F+' font-size="13" fill="#9A9F9B">GRID / TOKENS + COMPONENTS</text></svg>';
     },
     function(){return '<svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" role="img" aria-label="字體示意圖"><rect width="400" height="500" fill="#E4E1D8"/><g stroke="#FF5A36" stroke-width="1.5"><line x1="0" y1="140" x2="400" y2="140"/><line x1="0" y1="215" x2="400" y2="215"/><line x1="0" y1="330" x2="400" y2="330"/></g><text x="28" y="330" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="270" letter-spacing="-10" fill="#121413">Aa</text><text x="28" y="134" '+F+' font-size="11" fill="#FF5A36">CAP</text><text x="28" y="209" '+F+' font-size="11" fill="#FF5A36">X-HEIGHT</text><text x="28" y="350" '+F+' font-size="11" fill="#FF5A36">BASELINE</text><text x="28" y="470" '+F+' font-size="13" fill="#121413">DUST MONO / 3 WEIGHTS</text></svg>';}
   ];
-  var els=document.querySelectorAll('[data-cover]');
-  for(var i=0;i<els.length;i++){els[i].innerHTML=covers[+els[i].getAttribute('data-cover')]();}
 
-  /* 桌機版右側預覽：滑過或展開某個作品時切換 */
-  var projs=[].slice.call(document.querySelectorAll('.proj'));
-  var stage=[].slice.call(document.querySelectorAll('.stage .cover'));
-  var capTitle=document.getElementById('cap-title'),capCount=document.getElementById('cap-count');
-  function setActive(i){
-    for(var k=0;k<stage.length;k++){stage[k].classList.toggle('on',k===i);}
-    capTitle.textContent=projs[i].getAttribute('data-title');
-    capCount.textContent='0'+(i+1)+' / 0'+projs.length;
+  /* ---------- 短影音範例：用 canvas 即時畫的動態短片（有真實影片時不會用到） ---------- */
+  var FD='"Bricolage Grotesque","Noto Sans TC","PingFang TC",sans-serif';
+  var FB='"Noto Sans TC","PingFang TC",sans-serif';
+  var FM='"DM Mono",ui-monospace,Menlo,monospace';
+  function cl(x){return x<0?0:(x>1?1:x);}
+  function eo(x){x=cl(x);return 1-Math.pow(1-x,3);}
+  function eio(x){x=cl(x);return x<.5?4*x*x*x:1-Math.pow(2-2*x,3)/2;}
+  function seg(t,a,b){return cl((t-a)/(b-a));}
+  function rr(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath();}
+  function say(c,s,x,y,t,start,font,color,align){
+    var a=eo(seg(t,start,start+.8));
+    if(a<=0){return;}
+    c.save();c.globalAlpha=a;c.fillStyle=color;c.font=font;c.textAlign=align||'center';c.textBaseline='alphabetic';
+    c.fillText(s,x,y+(1-a)*20);c.restore();
   }
-  projs.forEach(function(p,i){
-    var s=p.querySelector('summary');
-    s.addEventListener('pointerenter',function(){setActive(i);});
-    s.addEventListener('focus',function(){setActive(i);});
-    p.addEventListener('toggle',function(){if(p.open){setActive(i);}});
+  function outro(c,W,H,color,t,dur){
+    var a=seg(t,dur-.6,dur);
+    if(a>0){c.save();c.globalAlpha=a;c.fillStyle=color;c.fillRect(0,0,W,H);c.restore();}
+  }
+  var SCENES=[
+    function(c,t,W,H){ /* Kōbō 開幕短片，15 秒 */
+      var cx=W/2,cy=250,pulse=1+.025*Math.sin(t*1.7),p,k,a;
+      c.fillStyle='#1F3A2E';c.fillRect(0,0,W,H);
+      c.fillStyle='#EFE6D2';c.beginPath();c.arc(cx,cy,128*eo(seg(t,.2,2.2))*pulse,0,6.2832);c.fill();
+      p=eio(seg(t,2,4));
+      if(p>0){
+        c.save();c.strokeStyle='#1F3A2E';c.lineWidth=18;c.lineCap='round';c.setLineDash([320,320]);c.lineDashOffset=320*(1-p);
+        c.beginPath();c.moveTo(cx,cy-126*pulse);c.bezierCurveTo(cx-54,cy-40,cx+54,cy+50,cx,cy+130*pulse);c.stroke();c.restore();
+      }
+      say(c,'手沖，',cx,498,t,4.2,'800 54px '+FB,'#EFE6D2');
+      say(c,'慢慢來。',cx,564,t,4.9,'800 54px '+FB,'#EFE6D2');
+      say(c,'自家烘焙 · 台北',cx,622,t,6.2,'500 16px '+FM,'#A9BFB0');
+      say(c,'12.04 開幕',cx,650,t,7.2,'500 16px '+FM,'#A9BFB0');
+      var px=[60,330,70,320],py=[110,90,430,410];
+      for(k=0;k<4;k++){
+        a=seg(t,8+k*.5,8.8+k*.5);
+        if(a>0){c.fillStyle='rgba(239,230,210,'+(a*(.5+.5*Math.sin(t*3+k))).toFixed(3)+')';c.beginPath();c.arc(px[k],py[k],5,0,6.2832);c.fill();}
+      }
+      outro(c,W,H,'#1F3A2E',t,15);
+    },
+    function(c,t,W,H){ /* 理財 App 功能動態，12 秒 */
+      var up=eo(seg(t,0,1.2)),py=190+(1-up)*640,n=Math.round(28460*eo(seg(t,.8,3.6))),hs=[70,120,95,160,130,80,110],k,g,h,ry;
+      c.fillStyle='#2B3BFF';c.fillRect(0,0,W,H);
+      c.textAlign='center';c.textBaseline='alphabetic';
+      c.fillStyle='rgba(255,255,255,.8)';c.font='500 16px '+FB;c.fillText('本月支出',W/2,96);
+      c.fillStyle='#fff';c.font='800 56px '+FD;c.fillText('NT$ '+String(n).replace(/\B(?=(\d{3})+(?!\d))/g,','),W/2,156);
+      c.fillStyle='#F3F3EF';rr(c,95,py,200,470,34);c.fill();
+      c.fillStyle='#121413';rr(c,116,py+34,70,10,5);c.fill();rr(c,116,py+56,128,28,6);c.fill();
+      for(k=0;k<7;k++){
+        g=eo(seg(t,1.4+k*.18,2.8+k*.18));h=hs[k]*g;
+        if(k===3&&t>6){h*=1+.06*Math.sin((t-6)*3);}
+        if(h>1){c.fillStyle=k===3?'#2B3BFF':'#C9CCE8';rr(c,116+k*24,py+260-h,14,h,4);c.fill();}
+      }
+      for(k=0;k<3;k++){
+        g=eo(seg(t,4.5+k*.5,5.3+k*.5));
+        if(g>0){
+          ry=py+290+k*54+(1-g)*24;
+          c.save();c.globalAlpha=g;
+          c.fillStyle=['#FF5A36','#2B3BFF','#1F3A2E'][k];c.beginPath();c.arc(124,ry+16,14,0,6.2832);c.fill();
+          c.fillStyle='#121413';rr(c,148,ry+6,86,8,4);c.fill();rr(c,246,ry+10,28,8,4);c.fill();
+          c.fillStyle='#8A8F98';rr(c,148,ry+22,56,7,3.5);c.fill();
+          c.restore();
+        }
+      }
+      say(c,'記帳只要 2 步',W/2,H-132,t,8,'800 32px '+FB,'#fff');
+      outro(c,W,H,'#2B3BFF',t,12);
+    },
+    function(c,t,W,H){ /* Dust Mono 字體動態，10 秒 */
+      var g=eo(seg(t,.2,1.6)),base=500,ys=[334,380,base],labs=['CAP','X-HEIGHT','BASELINE'],k;
+      c.fillStyle='#E4E1D8';c.fillRect(0,0,W,H);
+      c.strokeStyle='#FF5A36';c.lineWidth=1.5;
+      for(k=0;k<3;k++){c.beginPath();c.moveTo(0,ys[k]);c.lineTo(W*g,ys[k]);c.stroke();}
+            c.save();c.globalAlpha=eo(seg(t,.6,1.6));c.fillStyle='#121413';c.font='800 230px '+FD;c.textAlign='left';c.textBaseline='alphabetic';
+      var wA=c.measureText('A').width,wa=c.measureText('a').width,gap=-4+30*(.5+.5*Math.sin(t*1.1)),x0=(W-(wA+gap+wa))/2;
+      c.fillText('A',x0,base);c.fillText('a',x0+wA+gap,base);c.restore();
+      if(g>.95){c.fillStyle='#FF5A36';c.font='500 11px '+FM;c.textAlign='right';for(k=0;k<3;k++){c.fillText(labs[k],W-14,ys[k]-6);}}
+      var s='Quiet fonts carry loud ideas.',n=Math.floor(s.length*seg(t,2.6,6.4)),wt=t<6.8?400:(t<8.2?500:700),act=wt===400?0:(wt===500?1:2),names=['Regular','Medium','Bold'],bx,cw;
+      c.textBaseline='alphabetic';c.fillStyle='#121413';c.font=wt+' 19px '+FM;c.textAlign='left';
+      c.fillText(s.slice(0,n),30,590);
+      if(t>2.4&&t<9.4&&Math.floor(t*2)%2===0){cw=c.measureText(s.slice(0,n)).width;c.fillRect(30+cw+2,574,2,20);}
+      for(k=0;k<3;k++){
+        bx=30+k*104;c.lineWidth=1.5;c.strokeStyle='#121413';rr(c,bx,632,92,32,16);
+        if(k===act){c.fillStyle='#121413';c.fill();c.fillStyle='#E4E1D8';}else{c.stroke();c.fillStyle='#121413';}
+        c.font='500 13px '+FM;c.textAlign='center';c.fillText(names[k],bx+46,653);
+      }
+      say(c,'DUST MONO / 3 WEIGHTS',W/2,96,t,1.8,'500 13px '+FM,'#121413');
+      outro(c,W,H,'#E4E1D8',t,10);
+    }
+  ];
+  function blank(c,t,W,H){c.fillStyle='#111';c.fillRect(0,0,W,H);}
+  function drawPoster(cv,p){
+    var dpr=Math.min(window.devicePixelRatio||1,2),c=cv.getContext('2d');
+    cv.width=390*dpr;cv.height=693*dpr;
+    c.setTransform(dpr,0,0,dpr,0,0);
+    (SCENES[p.scene]||blank)(c,p.poster||0,390,693);
+  }
+
+  /* ---------- 短影音播放器（真實影片與範例動畫共用同一組控制） ---------- */
+  var player=null;
+  function stopPlayer(){if(player){player.stop();player=null;}}
+
+  function buildPlayer(p,at){
+    var isVideo=!!p.src,dur=p.duration||15,t=reduce?(p.poster||0):0,playing=false,raf=0,last=0,seeking=false;
+    var dpr=Math.min(window.devicePixelRatio||1,2),host=el('div','vp'),vid=null,cv=null,ctx=null;
+    if(isVideo){
+      vid=document.createElement('video');vid.src=p.src;if(p.img){vid.poster=p.img;}
+      vid.muted=true;vid.loop=true;vid.playsInline=true;vid.setAttribute('playsinline','');
+      if(at){vid.addEventListener('loadedmetadata',function(){try{vid.currentTime=at;}catch(e){}},{once:true});}
+      host.appendChild(vid);
+    }else{
+      cv=document.createElement('canvas');cv.width=390*dpr;cv.height=693*dpr;cv.setAttribute('aria-hidden','true');
+      ctx=cv.getContext('2d');host.appendChild(cv);
+    }
+    var tap=el('button','vp-tap');tap.type='button';tap.setAttribute('aria-label','播放或暫停');
+    var big=el('div','vp-big');big.setAttribute('aria-hidden','true');
+    var ui=el('div','vp-ui'),seek=el('div','vp-seek'),fill=document.createElement('i');
+    seek.setAttribute('role','slider');seek.setAttribute('tabindex','0');seek.setAttribute('aria-label','影片進度');
+    seek.setAttribute('aria-valuemin','0');seek.setAttribute('aria-valuemax','100');
+    seek.appendChild(fill);
+    var row=el('div','vp-row'),time=el('span',null,'0:00 / '+fmt(dur)),ctl=el('span'),pp=el('button',null,'播放'),snd=null;
+    pp.type='button';ctl.appendChild(pp);
+    if(isVideo){snd=el('button',null,'開啟聲音');snd.type='button';ctl.appendChild(document.createTextNode(' '));ctl.appendChild(snd);}
+    row.appendChild(time);row.appendChild(ctl);
+    ui.appendChild(el('div','vp-title',p.title));ui.appendChild(seek);ui.appendChild(row);
+    host.appendChild(tap);host.appendChild(big);host.appendChild(ui);
+
+    function total(){return isVideo?((vid.duration&&isFinite(vid.duration))?vid.duration:dur):dur;}
+    function now(){return isVideo?vid.currentTime:t;}
+    function paint(){
+      var r=total()?cl(now()/total()):0;
+      fill.style.width=(r*100)+'%';
+      time.textContent=fmt(now())+' / '+fmt(total());
+      seek.setAttribute('aria-valuenow',String(Math.round(r*100)));
+    }
+    function frame(){
+      ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,390,693);
+      (SCENES[p.scene]||blank)(ctx,t,390,693);paint();
+    }
+    function tick(ts){
+      var dt=Math.min((ts-last)/1000,.1);last=ts;
+      t+=dt;if(t>=dur){t-=dur;}
+      frame();raf=requestAnimationFrame(tick);
+    }
+    function setPlay(v){
+      playing=v;host.classList.toggle('playing',v);pp.textContent=v?'暫停':'播放';
+      if(isVideo){
+        if(v){
+          var pr=vid.play();
+          if(pr&&pr.catch){pr.catch(function(){playing=false;host.classList.remove('playing');pp.textContent='播放';});}
+        }else{vid.pause();}
+      }else{
+        cancelAnimationFrame(raf);
+        if(v){last=performance.now();raf=requestAnimationFrame(tick);}
+      }
+    }
+    function toggle(){setPlay(!playing);}
+    function seekFrom(e){
+      var rc=seek.getBoundingClientRect(),r=cl((e.clientX-rc.left)/rc.width);
+      if(isVideo){vid.currentTime=r*total();}else{t=r*dur;frame();}
+      paint();
+    }
+    function nudge(sec){
+      var x=cl((now()+sec)/total());
+      if(isVideo){vid.currentTime=x*total();}else{t=x*dur;frame();}
+      paint();
+    }
+    tap.addEventListener('click',toggle);
+    pp.addEventListener('click',toggle);
+    seek.addEventListener('pointerdown',function(e){seeking=true;try{seek.setPointerCapture(e.pointerId);}catch(x){}seekFrom(e);});
+    seek.addEventListener('pointermove',function(e){if(seeking){seekFrom(e);}});
+    seek.addEventListener('pointerup',function(){seeking=false;});
+    seek.addEventListener('pointercancel',function(){seeking=false;});
+    seek.addEventListener('keydown',function(e){
+      if(e.key==='ArrowLeft'){nudge(-1);e.preventDefault();}
+      else if(e.key==='ArrowRight'){nudge(1);e.preventDefault();}
+    });
+    if(snd){snd.addEventListener('click',function(){vid.muted=!vid.muted;snd.textContent=vid.muted?'開啟聲音':'靜音';});}
+    if(isVideo){
+      vid.addEventListener('timeupdate',paint);vid.addEventListener('loadedmetadata',paint);
+      /* 找不到影片檔時，直接在畫面上說明，而不是只剩黑畫面 */
+      vid.addEventListener('error',function(){
+        var m=el('div','vp-err');m.appendChild(el('b',null,'影片載入失敗'));
+        m.appendChild(el('span',null,'請確認這個檔案已上傳到網站，並且路徑與大小寫完全相同：'));
+        m.appendChild(el('code',null,p.src));host.appendChild(m);
+      });
+    }
+    else{
+      frame();
+      if(document.fonts&&document.fonts.ready){document.fonts.ready.then(function(){if(!playing){frame();}});}
+    }
+    return {
+      el:host,toggle:toggle,time:now,
+      pause:function(){if(playing){setPlay(false);}},
+      start:function(){if(!reduce){setPlay(true);}else{paint();}},
+      stop:function(){
+        cancelAnimationFrame(raf);playing=false;
+        if(isVideo){vid.pause();vid.removeAttribute('src');vid.load();}
+      }
+    };
+  }
+
+  /* ---------- 作品頁：分頁與預覽圖格狀 ---------- */
+  var grid=$('grid'),posters=[],thumbs=[];
+  var bannerF='all';
+  function renderTabs(cur){
+    var nav=$('wtabs');nav.textContent='';
+    TYPES.forEach(function(t){
+      var a=el('a',null,t.label);a.href='#'+t.tabHash;
+      a.appendChild(el('small',null,String(WORKS[t.key].length)));
+      if(t===cur){a.setAttribute('aria-current','page');}
+      nav.appendChild(a);
+    });
+  }
+  function fitThumbs(){
+    thumbs.forEach(function(th){
+      var w=th.parentNode.clientWidth;
+      if(w){th.style.transform='scale('+(w/1280)+')';}
+    });
+  }
+  function renderGrid(t){
+    var list=WORKS[t.key];
+    grid.className='grid t-'+t.key;grid.textContent='';posters=[];thumbs=[];
+    var isLand=function(p){var m=p.imgs&&p.imgs[0];return !!m&&m.w/m.h>=0.9;};
+    var order=list.map(function(p,i){return i;});
+    var wsub=$('wsub');
+    if(t.key==='banner'){
+      var vi=order.filter(function(i){return !isLand(list[i]);}),hi=order.filter(function(i){return isLand(list[i]);});
+      var nV=vi.length,nH=hi.length;
+      wsub.textContent='';wsub.hidden=false;
+      [['all','全部',list.length],['v','直式',nV],['h','橫式',nH]].forEach(function(o){
+        var b=el('button',null,o[1]);b.type='button';b.appendChild(el('small',null,String(o[2])));
+        b.setAttribute('aria-pressed',bannerF===o[0]?'true':'false');
+        b.onclick=function(){bannerF=o[0];renderGrid(t);};
+        wsub.appendChild(b);
+      });
+      if(bannerF==='v'){order=vi;}else if(bannerF==='h'){order=hi;}else{order=vi.concat(hi);}
+    }else{wsub.hidden=true;wsub.textContent='';}
+    var landBox=null;
+    order.forEach(function(i,pos){
+      var p=list[i];
+      if(t.key==='banner'&&bannerF==='all'&&(pos===0||pos===nV)){
+        var sh=el('div','grid-sub mono',pos===0?'直式':'橫式');
+        sh.appendChild(el('small',null,String(pos===0?nV:nH)));
+        grid.appendChild(sh);
+      }
+      var a=el('a','card'),cover=el('div','cover'),meta=el('div','meta');
+      if(t.key==='banner'&&isLand(p)){a.className='card land';}
+      a.href='#'+t.route+'-'+(i+1);
+      a.setAttribute('aria-label',p.title+'，'+t.badge.replace('',''));
+      if(p.img){
+        var im=document.createElement('img');im.src=p.img;im.alt=p.title;im.loading='lazy';cover.appendChild(im);
+        if(p.before){cover.appendChild(el('span','ba-tag mono','BEFORE / AFTER'));}
+      }else if(t.key==='mobile'){
+        if(drawn[i]){cover.innerHTML=drawn[i]();}
+      }else if(t.key==='desktop'){
+        var th=el('div','thumb'),tp=$('d-'+i);
+        if(tp){th.appendChild(tp.content.cloneNode(true));}
+        cover.appendChild(th);thumbs.push(th);
+      }else{
+        var cv=document.createElement('canvas');cv.setAttribute('aria-hidden','true');
+        cover.appendChild(cv);posters.push({cv:cv,p:p});drawPoster(cv,p);
+      }
+      if(t.key==='video'){cover.appendChild(el('span','dur mono',fmt(p.duration)));}
+      if(isImg(t)&&p.imgs.length>1){cover.appendChild(el('span','dur mono',p.imgs.length+' 張'));}
+      meta.appendChild(el('span','mono',pad(i+1)));
+      meta.appendChild(el('h3',null,p.title));
+      meta.appendChild(el('span','mono sub',p.tag+(p.year?' · '+p.year:'')));
+      a.appendChild(cover);a.appendChild(meta);
+      if(a.className==='card land'){
+        if(!landBox){landBox=el('div','grid-land');grid.appendChild(landBox);}
+        landBox.appendChild(a);
+      }else{grid.appendChild(a);}
+    });
+    renderTabs(t);
+    fitThumbs();
+  }
+  if(document.fonts&&document.fonts.ready){
+    document.fonts.ready.then(function(){posters.forEach(function(o){drawPoster(o.cv,o.p);});});
+  }
+
+  /* ---------- 預覽頁：手機框 / 瀏覽器視窗 / 短影音 ---------- */
+  var vHome=$('v-home'),vWorks=$('v-works'),vView=$('v-view'),vResume=$('v-resume');
+  var phone=$('phone'),browser=$('browser'),fitEl=$('fit'),screen=$('screen'),viewport=$('viewport'),col=$('phone-col');
+  var curType=TYPES[0],cur=0;
+
+  /* 全屏瀏覽：蓋滿整個視窗、不縮放，頁面寬度就是你螢幕的寬度（至少 1280px，更窄時可左右捲動）。
+     會順便要求瀏覽器進入真正的全螢幕；被瀏覽器擋下時，仍然會蓋滿整個視窗。Esc 退出。 */
+  var fs=$('fs'),fsBody=$('fs-body'),fsBtn=$('fs-btn'),fsExit=$('fs-exit'),fsOpen=false,fsNative=false,fsTimer=0,fsFrom=null,fsPlayer=null;
+  function showExit(){
+    fsExit.classList.remove('idle');clearTimeout(fsTimer);
+    fsTimer=setTimeout(function(){fsExit.classList.add('idle');},2800);
+  }
+  function buildFsPhone(p,i){
+    var stage=el('div','fs-stage'),ph=el('div','phone'),sc=el('div','screen'),br=el('div','bar'),tpl,fr;
+    ph.style.setProperty('--bar',p.bar||'#fff');
+    ph.appendChild(el('div','notch'));
+    br.innerHTML='<span>9:41</span><span class="bar-r"><i></i><i></i><i></i><b></b></span>';
+    ph.appendChild(br);
+    sc.tabIndex=0;sc.setAttribute('aria-label','手機版網頁，真實大小，可上下捲動');
+    if(p.src){
+      fr=document.createElement('iframe');fr.src=p.src;fr.title=p.title+' 手機版網頁';sc.appendChild(fr);
+    }else{
+      tpl=$('m-'+i);if(tpl){sc.appendChild(tpl.content.cloneNode(true));}
+    }
+    sc.addEventListener('scroll',function(){br.style.opacity=String(1-Math.min(1,sc.scrollTop/FADE_DIST));},{passive:true});
+    ph.appendChild(sc);ph.appendChild(el('div','home-ind'));
+    stage.appendChild(ph);
+    return stage;
+  }
+  function openFs(){
+    var t=curType,p=WORKS[t.key][cur],tpl,r,fr;
+    fsBody.textContent='';
+    fs.classList.remove('is-phone','fs-bleed','is-video','is-banner');
+    if(t.key==='video'){
+      /* 短影音全屏：9:16 的畫面依螢幕高度放到最大，左右留黑；窄螢幕（手機）則滿版 */
+      var at=player&&p.src?player.time():0,box=el('div','fs-vbox'),st=el('div','fs-vstage');
+      if(player){player.pause();}
+      fs.classList.add('is-phone','is-video');
+      fsPlayer=buildPlayer(p,at);box.appendChild(fsPlayer.el);st.appendChild(box);fsBody.appendChild(st);
+    }else if(isImg(t)){
+      var bn=el('div','fs-bn'+(isGal(t)?' col':''));bn.style.setProperty('--n',String(p.imgs.length));
+      fs.classList.add('is-banner');
+      p.imgs.forEach(function(im,k){var i3=document.createElement('img');i3.src=im.src;i3.width=im.w;i3.height=im.h;if(isGal(t)&&im.w<im.h){i3.className='port';}i3.alt=p.title+(p.imgs.length>1?' — 第 '+(k+1)+' 張':'');bn.appendChild(i3);});
+      fsBody.appendChild(bn);
+    }else if(t.key==='desktop'){
+      if(p.src){
+        fr=document.createElement('iframe');fr.src=p.src;fr.title=p.title+' 電腦版全屏';fsBody.appendChild(fr);
+      }else{
+        tpl=$('d-'+cur);if(tpl){fsBody.appendChild(tpl.content.cloneNode(true));}
+      }
+    }else{
+      fs.classList.add('is-phone');
+      /* 在真的手機上（窄螢幕）就滿版、不畫手機外框；寬螢幕則以手機框 1:1 置中 */
+      if(window.matchMedia&&window.matchMedia('(max-width: 520px)').matches){fs.classList.add('fs-bleed');}
+      fsBody.appendChild(buildFsPhone(p,cur));
+    }
+    fsFrom=document.activeElement;
+    fs.hidden=false;fsOpen=true;fsNative=false;fs.scrollTop=0;fs.scrollLeft=0;
+    document.documentElement.style.overflow='hidden';
+    try{
+      r=fs.requestFullscreen&&fs.requestFullscreen();
+      if(r&&r.then){r.then(function(){fsNative=true;},function(){fsNative=false;});}
+    }catch(e){}
+    showExit();
+    if(fsPlayer){fsPlayer.start();var tp=fsBody.querySelector('.vp-tap');if(tp){tp.focus({preventScroll:true});}}
+    else{fsExit.focus({preventScroll:true});}
+  }
+  function closeFs(){
+    var r;
+    if(!fsOpen){return;}
+    fsOpen=false;fs.hidden=true;
+    if(fsPlayer){fsPlayer.stop();fsPlayer=null;if(player&&curType.key==='video'){player.start();}}
+    fsBody.textContent='';
+    document.documentElement.style.overflow='';
+    clearTimeout(fsTimer);
+    if(document.fullscreenElement&&document.exitFullscreen){
+      try{r=document.exitFullscreen();if(r&&r.catch){r.catch(function(){});}}catch(e){}
+    }
+    if(fsFrom&&fsFrom.focus){try{fsFrom.focus({preventScroll:true});}catch(e){}}
+  }
+  fsBtn.addEventListener('click',openFs);
+  fsExit.addEventListener('click',closeFs);
+  fs.addEventListener('pointermove',showExit);
+  document.addEventListener('fullscreenchange',function(){if(fsOpen&&fsNative&&!document.fullscreenElement){closeFs();}});
+
+  /* 手機畫面往下捲時，上方的時間 / 訊號 / 電量會跟著捲動距離慢慢淡出，捲回頂端就恢復。
+     想讓它更快淡出就把 FADE_DIST 調小，更慢就調大（單位 px）。 */
+  var bar=phone.querySelector('.bar'),FADE_DIST=60;
+  function barFade(){bar.style.opacity=String(1-Math.min(1,screen.scrollTop/FADE_DIST));}
+  screen.addEventListener('scroll',barFade,{passive:true});
+
+  function isImg(t){return t.key==='banner'||t.key==='social'||t.key==='graphic'||t.key==='ui';}
+  function isGal(t){return t.key==='graphic'||t.key==='ui';}
+  function fit(){
+    if(vView.hidden||isImg(curType)){return;}
+    var desk=curType.key==='desktop',bare=phone.classList.contains('is-bare'),W=desk?1280:(bare?390:414),H=desk?804:(bare?693.33:868);
+    var avail=col.clientWidth||W,top=fitEl.getBoundingClientRect().top+window.pageYOffset;
+    var s=Math.min(1,(window.innerHeight-top-64)/H,avail/W);
+    s=Math.max(desk?.25:.45,s);
+    fitEl.style.width=(W*s)+'px';fitEl.style.height=(H*s)+'px';
+    (desk?browser:phone).style.transform='scale('+s+')';
+  }
+  function addRow(dl,k,v){if(!v){return;}dl.appendChild(el('dt',null,k));dl.appendChild(el('dd',null,v));}
+  function hostOf(u){try{return new URL(u).host;}catch(e){return u;}}
+
+  function buildCmp(p){
+    var box=el('figure','cmp'),head=el('div','cmp-head'),st=el('div','cmp-stage'),
+        b=document.createElement('img'),a=document.createElement('img'),r=document.createElement('input'),ln=el('span','cmp-line'),kb=el('span','cmp-knob');
+    head.appendChild(el('b',null,'經手前後對照'));
+    head.appendChild(el('span','mono','左邊是舊稿，右邊是經手後'));
+    st.style.setProperty('--ar',p.before.w+' / '+p.before.h);
+    b.src=p.before.src;b.width=p.before.w;b.height=p.before.h;b.alt=p.title+' 經手前的舊稿';b.decoding='async';
+    a.className='cmp-after';a.src=p.imgs[0].src;a.width=p.imgs[0].w;a.height=p.imgs[0].h;a.alt=p.title+' 經手後';a.decoding='async';
+    r.type='range';r.min='0';r.max='100';r.value='50';r.className='cmp-range';r.setAttribute('aria-label','左右拖曳，比較經手前與經手後');
+    r.addEventListener('input',function(){st.style.setProperty('--p',r.value+'%');});
+    kb.appendChild(document.createElement('i'));kb.appendChild(document.createElement('i'));
+    st.appendChild(b);st.appendChild(a);st.appendChild(ln);st.appendChild(kb);
+    st.appendChild(el('span','cmp-tag l','BEFORE 舊稿'));st.appendChild(el('span','cmp-tag r','AFTER 經手後'));
+    st.appendChild(r);
+    box.appendChild(head);box.appendChild(st);
+    return box;
+  }
+  function renderView(t,i){
+    var list=WORKS[t.key],p=list[i],n=list.length,dl=$('p-dl'),tpl;
+    stopPlayer();
+    curType=t;cur=i;
+    vView.setAttribute('data-mode',t.key);
+    $('back').href='#'+t.tabHash;
+    $('back').textContent='回到作品 · '+t.label;
+    $('hint').textContent=t.hint;$('hint').hidden=!t.hint;
+    $('p-title').textContent=p.title;
+    $('p-tag').textContent=p.tag+(p.year?' · '+p.year:'');
+    $('p-desc').textContent=p.desc;
+    dl.textContent='';
+    addRow(dl,'角色',p.role);addRow(dl,'時程',p.time);
+    if(p.spec&&!isImg(t)){addRow(dl,'規格',p.spec);}
+    addRow(dl,'成果',p.result);
+    $('p-prev').href='#'+t.route+'-'+(((i+n-1)%n)+1);
+    $('p-next').href='#'+t.route+'-'+(((i+1)%n)+1);
+
+    fsBtn.hidden=false;
+    fsBtn.textContent=(t.key==='mobile'?'真實大小瀏覽':'全屏瀏覽')+' ';
+    
+    phone.hidden=t.key==='desktop'||isImg(t);
+    browser.hidden=t.key!=='desktop';
+    fitEl.style.display=isImg(t)?'none':'';
+    $('bn-box').hidden=!isImg(t);
+
+    if(isImg(t)){
+      var bb=$('bn-box');bb.textContent='';
+      if(p.before){bb.appendChild(buildCmp(p));}
+      p.imgs.forEach(function(im,k){
+        var f=el('figure','bn-fig'+(isGal(t)?(im.w>=im.h?' wide':(im.h>im.w*3?' port tall':' port')):'')),i2=document.createElement('img');
+        i2.src=im.src;i2.width=im.w;i2.height=im.h;i2.alt=p.title+(n>0&&p.imgs.length>1?' — 第 '+(k+1)+' 張':'');i2.decoding='async';
+        if(k>0){i2.loading='lazy';}
+        f.appendChild(i2);bb.appendChild(f);
+      });
+    }else if(t.key==='desktop'){
+      viewport.textContent='';
+      $('b-url').textContent=p.url||(p.src?hostOf(p.src):'example.com');
+      if(p.src){
+        var fr=document.createElement('iframe');fr.src=p.src;fr.title=p.title+' 電腦版網頁';fr.loading='lazy';viewport.appendChild(fr);
+      }else{
+        tpl=$('d-'+i);if(tpl){viewport.appendChild(tpl.content.cloneNode(true));}
+      }
+      viewport.scrollTop=0;
+    }else{
+      screen.textContent='';
+      screen.classList.toggle('is-video',t.key==='video');
+      var bare=t.key==='video';phone.classList.toggle('is-bare',bare);screen.classList.toggle('is-bare',bare);
+      if(t.key==='video'){
+        screen.setAttribute('aria-label','短影音播放器');
+        phone.style.setProperty('--bar',p.bar||'#fff');
+        player=buildPlayer(p);screen.appendChild(player.el);
+      }else{
+        screen.setAttribute('aria-label','手機版網頁預覽，可上下捲動');
+        phone.style.setProperty('--bar',p.bar||'#fff');
+        if(p.src){
+          var fm=document.createElement('iframe');fm.src=p.src;fm.title=p.title+' 手機版網頁';fm.loading='lazy';screen.appendChild(fm);
+        }else{
+          tpl=$('m-'+i);if(tpl){screen.appendChild(tpl.content.cloneNode(true));}
+        }
+      }
+      screen.scrollTop=0;barFade();
+    }
+    fit();
+    if(player){player.start();}
+    fitEl.classList.remove('swap');void fitEl.offsetWidth;fitEl.classList.add('swap');
+  }
+
+  /* ---------- 頁面切換：用網址 # 判斷，所以上一頁、下一頁、分享連結都正常 ----------
+     #home 首頁、#works / #works-desktop / #works-video 作品三個分頁、
+     #phone-N / #desktop-N / #video-N 各作品的預覽 */
+  function route(){
+    var h='',m,t=null,idx=-1,name='home',links,k,navKey,head;
+    closeFs();
+    try{h=decodeURIComponent(location.hash.slice(1));}catch(e){h='';}
+    m=/^(phone|desktop|video|banner|social|graphic|ui)-(\d+)$/.exec(h);
+    if(m){
+      t=typeByRoute(m[1]);
+      if(t&&+m[2]>=1&&+m[2]<=WORKS[t.key].length){name='view';idx=+m[2]-1;}
+    }
+    if(name!=='view'){
+      if(h==='resume'){name='resume';}
+      else{
+        t=typeByTab(h);
+        if(t){name='works';}else{t=null;}
+      }
+    }
+
+    if(name!=='view'){stopPlayer();}
+    vHome.hidden=name!=='home';
+    vWorks.hidden=name!=='works';
+    vView.hidden=name!=='view';
+    vResume.hidden=name!=='resume';
+    if(name==='works'){renderGrid(t);}
+    if(name==='view'){renderView(t,idx);}
+
+    links=document.querySelectorAll('[data-nav]');
+    navKey=name==='home'?(h==='about'||h==='contact'?h:'home'):name==='resume'?'resume':'works';
+    for(k=0;k<links.length;k++){
+      if(links[k].getAttribute('data-nav')===navKey){links[k].setAttribute('aria-current','page');}
+      else{links[k].removeAttribute('aria-current');}
+    }
+
+    if(name==='home'&&(h==='about'||h==='contact')){
+      $(h).scrollIntoView();
+    }else{
+      window.scrollTo({top:0,behavior:'instant'});
+      head=(name==='home'?vHome:name==='works'?vWorks:name==='resume'?vResume:vView).querySelector('h1,h2');
+      if(head){try{head.focus({preventScroll:true});}catch(e){}}
+    }
+  }
+  window.addEventListener('hashchange',route);
+  window.addEventListener('resize',function(){fit();fitThumbs();});
+  document.addEventListener('visibilitychange',function(){if(document.hidden){if(player){player.pause();}if(fsPlayer){fsPlayer.pause();}}});
+  document.addEventListener('keydown',function(e){
+    var n,tg=e.target;
+    if(fsOpen){
+      if(e.key==='Escape'){closeFs();}
+      else if(e.key===' '&&fsPlayer&&tg&&!/^(BUTTON|A|INPUT|TEXTAREA)$/.test(tg.tagName)&&!(tg.closest&&tg.closest('.vp-seek'))){e.preventDefault();fsPlayer.toggle();}
+      return;
+    }
+    if(vView.hidden||e.altKey||e.ctrlKey||e.metaKey){return;}
+    if(e.key==='Escape'){location.hash='#'+curType.tabHash;return;}
+    if(tg&&tg.closest&&tg.closest('.vp-seek')){return;}
+    n=WORKS[curType.key].length;
+    if(e.key==='ArrowLeft'){location.hash='#'+curType.route+'-'+(((cur+n-1)%n)+1);}
+    else if(e.key==='ArrowRight'){location.hash='#'+curType.route+'-'+(((cur+1)%n)+1);}
+    else if(e.key===' '&&player&&tg&&!/^(BUTTON|A|INPUT|TEXTAREA)$/.test(tg.tagName)){e.preventDefault();player.toggle();}
   });
+  route();
 
   /* 複製 Email（點擊時才呼叫剪貼簿，失敗時給提示） */
-  var btn=document.getElementById('copy'),addr=document.getElementById('mail').textContent;
+  var btn=$('copy'),addr=$('mail').textContent;
   btn.addEventListener('click',function(){
     function done(t){btn.textContent=t;setTimeout(function(){btn.textContent='複製 Email';},2000);}
     try{
