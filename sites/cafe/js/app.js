@@ -21,6 +21,8 @@
   function applyZoom() {
     /* 首頁在手機寬度（760px 以下）改用真正的手機版排版，更寬的視窗仍是整體縮放 */
     var r = rwdMode || (homeMode && window.innerWidth <= 760);
+    /* 放在作品集的手機框裡時，頂端讓出手機狀態列的位置 */
+    document.documentElement.classList.toggle('in-phone', window.self !== window.top && window.innerWidth <= 520);
     document.body.classList.toggle('rwd', r);
     var z = r ? 1 : Math.min(1, window.innerWidth / 1440);
     var d = document.documentElement.style;

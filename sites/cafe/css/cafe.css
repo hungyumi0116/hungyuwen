@@ -2486,3 +2486,7 @@ padding: 10px;
   .rwd .ix-reservetext p{font-size:.94rem;line-height:1.85}
   .rwd .ft-scrollToTopButton{width:46px;height:46px;font-size:22px;padding:0;bottom:16px;right:16px}
 }
+
+/* 作品集的手機框會在頂端疊一條狀態列，內容往下讓出位置 */
+.in-phone body{padding-top:40px;background:#000}
+.in-phone .ft-scrollToTopButton{bottom:26px}

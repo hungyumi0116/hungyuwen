@@ -447,6 +447,7 @@ button.copy:hover{background:var(--accent)}
 /* 全屏瀏覽：以螢幕的真實尺寸呈現電腦版網頁（不縮放） */
 .fs{position:fixed;inset:0;z-index:200;background:#fff;overflow:auto;overscroll-behavior:contain}
 .fs-body iframe{display:block;width:100vw;height:100vh;border:0}
+.fs-body .screen iframe{width:100%;height:100%}
 .fs .dk{width:100%;min-width:1280px}
 .fs .dk1 .dk-side{height:calc(100vh - 66px)}
 .fs-exit{
@@ -797,7 +798,12 @@ footer{padding-block:28px 40px;border-top:1px solid var(--line);display:flex;fle
    mobile 另有 bar（手機狀態列文字顏色）；desktop 另有 url（網址列顯示文字）；
    video 另有 duration（秒）與範例動畫用的 scene / poster，填了 src（影片檔路徑）就會改用真實影片。 */
 var WORKS={
-  mobile:[],
+  mobile:[
+    {title:'&&Cafe 咖啡網站・首頁手機版',tag:'RWD 網站',year:'2026',role:'',time:'',spec:'手機版，寬 390px 設計稿',
+     result:'',
+     desc:'&&Cafe 首頁的手機版 RWD，可直接在手機畫面裡操作：點右上角漢堡選單展開導覽，往下滑看品牌故事與商品專區，推薦商品可左右滑動，門市預約點縮圖切換大圖。商品、購物車與會員為靜態示範版，沒有連到伺服器。設計圖請見 UI設計 分類。',
+     bar:'#fff',img:'ui/cafe-mobile-cover.jpg',src:'sites/cafe/index.html#/'}
+  ],
   desktop:[
     {title:'&&Cafe 咖啡網站',tag:'電商網站',year:'2026',role:'',time:'',spec:'電腦版，寬 1440px 設計稿',
      result:'',
@@ -1047,6 +1053,10 @@ var WORKS={
      imgs:[{src:'social/s06-1.jpg',w:1080,h:1943}],img:'social/s06-cover.jpg',src:''}
   ],
   graphic:[
+    {title:'麥當勞咖啡杯設計',tag:'平面設計',year:'',role:'',time:'',spec:'平面設計 · 共 2 張',
+     result:'',
+     desc:'McCafé 咖啡杯杯身設計，以蝴蝶領結與紳士服飾為造型，杯口的對話框留白，兩款分別為金黃色與深藍色，並以手持實拍樣機呈現。',
+     imgs:[{src:'graphic/mccafe-cup-1.jpg',w:740,h:986},{src:'graphic/mccafe-cup-2.jpg',w:740,h:986}],img:'graphic/mccafe-cup-cover.jpg',src:''},
     {title:'GD-SOLO 產品型錄設計',tag:'平面設計',year:'',role:'',time:'',spec:'平面設計 · 共 8 張',
      result:'',
      desc:'型錄封面、內頁跨頁與封底的版面設計，以黑、紅、白為主色，搭配立體樣機呈現。',
@@ -1121,6 +1131,7 @@ var WORKS={
 
   var TYPES=[
     {key:'desktop',route:'desktop',label:'電腦網頁',tabHash:'works',badge:'電腦版預覽',note:'點擊預覽圖，以電腦版瀏覽',hint:'在瀏覽器視窗裡上下滾動，就像實際瀏覽一樣；按「全屏瀏覽」可用你螢幕的真實尺寸檢視'},
+    {key:'mobile',route:'phone',label:'手機網頁',tabHash:'works-phone',badge:'手機版預覽',note:'點擊預覽圖，以手機版瀏覽',hint:'在手機畫面裡上下滾動、點開選單，就像實際使用一樣；按「真實大小瀏覽」可用手機的真實尺寸檢視'},
     {key:'video',route:'video',label:'短影音',tabHash:'works-video',badge:'播放短片',note:'點擊預覽圖，播放短片',hint:''},
     {key:'banner',route:'banner',label:'BANNER',tabHash:'works-banner',badge:'瀏覽長圖',note:'點擊預覽圖，瀏覽完整的活動頁長圖',hint:''},
     {key:'social',route:'social',label:'社群圖文',tabHash:'works-social',badge:'查看圖文',note:'點擊預覽圖，查看完整的社群圖文',hint:''},
