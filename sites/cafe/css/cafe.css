@@ -1274,7 +1274,7 @@ padding-right: 0.5rem;
 
 /* ===== styles/Marquee.module.css (mq-) ===== */
 .mq-bigdiv{
-  width: 1080px;
+  width: 75%; /* 與購物車、填寫資料的白色內容欄同寬（.ac-container 為 75%），任何螢幕寬度都對齊 */
   max-width: 100%;
   box-sizing: border-box;
   margin: auto;
