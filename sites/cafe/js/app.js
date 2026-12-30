@@ -17,9 +17,12 @@
   function pic(p) { return img(p.pics[0]); }
 
   /* 設計稿寬度 1440px：視窗比這窄時整體等比例縮小，這樣在較小的瀏覽器視窗裡也看得到完整版面 */
-  var rwdMode = false;
+  var rwdMode = false, homeMode = false;
   function applyZoom() {
-    var z = rwdMode ? 1 : Math.min(1, window.innerWidth / 1440);
+    /* 首頁在手機寬度（760px 以下）改用真正的手機版排版，更寬的視窗仍是整體縮放 */
+    var r = rwdMode || (homeMode && window.innerWidth <= 760);
+    document.body.classList.toggle('rwd', r);
+    var z = r ? 1 : Math.min(1, window.innerWidth / 1440);
     var d = document.documentElement.style;
     d.zoom = z < 1 ? String(z) : '';
     d.setProperty('--z', String(z));
@@ -693,7 +696,7 @@
     clearInterval(carTimer);
     var isBe = path.indexOf('/backend') === 0, html = '', after = null, u = curUser();
     rwdMode = path === '/store' || path === '/store/detail';
-    document.body.classList.toggle('rwd', rwdMode);
+    homeMode = path === '/' || path === '/aboutus';
     applyZoom();
     var needLogin = /^\/(member\/(member|change-password)|addcart\/orderread)$/.test(path);
     if (needLogin && !u) { toast('請先登入會員'); location.hash = '#/member/login'; return; }

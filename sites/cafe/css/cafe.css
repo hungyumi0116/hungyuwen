@@ -2446,3 +2446,43 @@ padding: 10px;
   border-radius: 1rem;
   
 }
+/* ===== 首頁手機版（RWD）：單欄排版，跟門市頁共用同一組漢堡選單 ===== */
+@media (max-width:760px){
+  .rwd .ix-storybackground{background:#1c1b1b;line-height:0}
+  .rwd .ix-bannerFadeIn{width:100%;height:clamp(210px,62vw,300px);object-fit:cover;object-position:68% 50%}
+  .rwd .ix-storycontainer{position:relative;overflow:hidden}
+  .rwd .ix-storycontainerimg{top:0;height:100%;opacity:.16}
+  .rwd .ix-textcontainer{flex-direction:column;margin:0;padding:2.4rem 1.4rem 2.6rem;align-items:stretch}
+  .rwd .ix-img{max-width:100%;width:100%;left:0;order:2;margin-top:1.6rem;transform:translateY(24px);box-shadow:0 10px 24px rgba(0,0,0,.18)}
+  .rwd .ix-visible{transform:none}
+  .rwd .ix-text{margin:0;order:1}
+  .rwd .ix-imageRight{display:none}
+  .rwd .ix-story{padding-bottom:1.4rem;align-items:flex-end}
+  .rwd .ix-title{width:46%;max-width:190px;height:auto;flex:none}
+  .rwd .ix-textRight{left:0;top:0;transform:translateY(12px);margin-left:.7rem;margin-bottom:.4rem;font-size:.82rem}
+  .rwd .ix-textVisible{transform:none}
+  .rwd .ix-text p,.rwd .ix-text2 p{font-size:.94rem;line-height:1.85;margin:0 0 1rem}
+  .rwd .ix-buttondiv{padding:.6rem 0 0}
+  .rwd .ix-button,.rwd .ix-button2{width:100%;max-width:none;height:48px}
+  .rwd .ix-textcontainer2{flex-direction:column;align-items:stretch;padding:2.8rem 1.4rem 1.2rem}
+  .rwd .ix-text2{width:auto;margin:0;padding-bottom:1.6rem}
+  .rwd .ix-item{width:100%;margin:0 0 1.4rem;gap:6px}
+  .rwd .ix-item1{width:33.333%;padding:0}
+  .rwd .ix-item1 img{border-radius:3px}
+  .rwd .cd-text{padding:2rem 1.4rem 1.2rem}
+  .rwd .cd-h2 h2{font-size:1.5rem}.rwd .cd-h3 h3{font-size:1rem}
+  .rwd .cd-recommend{padding:22px 0 40px}
+  .rwd .cd-recommend .cd-card{width:100%}
+  .rwd .cd-scroller{padding:0 1.4rem;scroll-padding-left:1.4rem}
+  .rwd .cd-slide{flex-basis:68%;justify-content:flex-start}
+  .rwd .cd-slide .cd-productcard{width:206px;margin:.6rem 0}
+  .rwd .cd-slide .cd-img{width:176px;height:176px}
+  .rwd .ix-reserve{flex-direction:column}
+  .rwd .ix-reserveimg{flex:none;width:100%;min-height:0;height:min(64vw,260px);order:1}
+  .rwd .ix-storephoto{flex:none;flex-direction:row;width:100%;height:76px;order:2;gap:4px;padding:4px 0 0}
+  .rwd .ix-reservetextcontainer{order:3;padding:2rem 1.4rem 2.4rem;justify-content:flex-start}
+  .rwd .ix-reservetext h2{font-size:1.5rem}
+  .rwd .ix-reservetext br{display:none}
+  .rwd .ix-reservetext p{font-size:.94rem;line-height:1.85}
+  .rwd .ft-scrollToTopButton{width:46px;height:46px;font-size:22px;padding:0;bottom:16px;right:16px}
+}
