@@ -798,12 +798,7 @@ footer{padding-block:28px 40px;border-top:1px solid var(--line);display:flex;fle
    mobile 另有 bar（手機狀態列文字顏色）；desktop 另有 url（網址列顯示文字）；
    video 另有 duration（秒）與範例動畫用的 scene / poster，填了 src（影片檔路徑）就會改用真實影片。 */
 var WORKS={
-  mobile:[
-    {title:'&&Cafe 咖啡網站・首頁手機版',tag:'RWD 網站',year:'2026',role:'',time:'',spec:'手機版，寬 390px 設計稿',
-     result:'',
-     desc:'&&Cafe 首頁的手機版 RWD，可直接在手機畫面裡操作：點右上角漢堡選單展開導覽，往下滑看品牌故事與商品專區，推薦商品可左右滑動，門市預約點縮圖切換大圖。商品、購物車與會員為靜態示範版，沒有連到伺服器。設計圖請見 UI設計 分類。',
-     bar:'#fff',img:'ui/cafe-mobile-cover.jpg',src:'sites/cafe/index.html#/'}
-  ],
+  mobile:[],
   desktop:[
     {title:'&&Cafe 咖啡網站',tag:'電商網站',year:'2026',role:'',time:'',spec:'電腦版，寬 1440px 設計稿',
      result:'',
@@ -1099,10 +1094,6 @@ var WORKS={
       imgs:[{src:'graphic/campaign-sign-1.jpg',w:2200,h:1467},{src:'graphic/campaign-sign-2.jpg',w:2964,h:1382}],img:'graphic/campaign-sign-cover.jpg',src:''}
   ],
   ui:[
-    {title:'&&Cafe 咖啡品牌網站・首頁手機版 RWD 設計',tag:'UI設計',year:'',role:'',time:'',spec:'UI設計 · 共 2 張',
-     result:'',
-     desc:'&&Cafe 咖啡品牌網站首頁的手機版 RWD。桌機的多欄版面在手機改成單欄：頂部為漢堡選單，品牌故事與商品專區上下排列，推薦商品可左右滑動，門市預約以縮圖切換大圖。另附完整長頁面。',
-     imgs:[{src:'ui/cafe-mobile-1.jpg',w:2076,h:965},{src:'ui/cafe-mobile-2.jpg',w:780,h:7052}],img:'ui/cafe-mobile-cover.jpg',src:''},
     {title:'GAMEFUN 遊戲大廳 App 介面設計',tag:'UI設計',year:'',role:'',time:'',spec:'UI設計 · 共 2 張',
      result:'',
      desc:'手機版遊戲大廳介面，左為線框稿，右為完稿。含 Banner、公告、遊戲搜尋、分類標籤、遊戲卡片、功能圖示列與底部選單。',
@@ -1131,7 +1122,6 @@ var WORKS={
 
   var TYPES=[
     {key:'desktop',route:'desktop',label:'電腦網頁',tabHash:'works',badge:'電腦版預覽',note:'點擊預覽圖，以電腦版瀏覽',hint:'在瀏覽器視窗裡上下滾動，就像實際瀏覽一樣；按「全屏瀏覽」可用你螢幕的真實尺寸檢視'},
-    {key:'mobile',route:'phone',label:'手機網頁',tabHash:'works-phone',badge:'手機版預覽',note:'點擊預覽圖，以手機版瀏覽',hint:'在手機畫面裡上下滾動、點開選單，就像實際使用一樣；按「真實大小瀏覽」可用手機的真實尺寸檢視'},
     {key:'video',route:'video',label:'短影音',tabHash:'works-video',badge:'播放短片',note:'點擊預覽圖，播放短片',hint:''},
     {key:'banner',route:'banner',label:'BANNER',tabHash:'works-banner',badge:'瀏覽長圖',note:'點擊預覽圖，瀏覽完整的活動頁長圖',hint:''},
     {key:'social',route:'social',label:'社群圖文',tabHash:'works-social',badge:'查看圖文',note:'點擊預覽圖，查看完整的社群圖文',hint:''},
