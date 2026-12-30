@@ -1594,7 +1594,7 @@ padding-right: 0.5rem;
 .mb-profilePageContainer {
   display: flex;
   justify-content: center; 
-  height: calc(100vh - 120px); 
+  min-height: calc(100vh - 120px); /* 內容比視窗高時自動撐開，不再蓋到頁尾 */
   font-family: 'Arial', sans-serif;
   background-color: #1b1c1c; 
   margin: 0;
@@ -1607,7 +1607,6 @@ padding-right: 0.5rem;
   align-items: flex-start;
   width: 70%; 
   max-width: 1200px; 
-  height: 100%;
   background-color: #fff; 
   padding: 40px;
   
@@ -1740,7 +1739,6 @@ padding-right: 0.5rem;
 /* ===== styles/sidebar.module.css (sb-) ===== */
 .sb-sidebar {
     width: 250px;
-    height: 100%;
     background-color: #fff;
     padding: 20px;
     display: flex;
@@ -2322,12 +2320,10 @@ padding-bottom: 1rem;
 
 
 .or-ptext2{
-    display: flex;
-    margin: auto;
-    position: relative;
-    bottom: 4rem;
-    left: 3rem;
-
+    display: block;
+    margin: 1.5rem 0;
+    position: static; /* 不再用 bottom/left 位移，避免蓋住上方的分頁按鈕 */
+    text-align: left;
 }    
 
 .or-navbar{
